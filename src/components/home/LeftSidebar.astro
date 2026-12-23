@@ -77,10 +77,7 @@ const projectTags = [...tagCounts.entries()]
     </h2>
     <div class="tag-cloud">
       {projectTags.map((tag) => (
-        <a
-          class="chip"
-          href={`${projectsPath}?tag=${encodeURIComponent(tag)}`}
-        >
+        <a class="chip" href={`${projectsPath}?tag=${encodeURIComponent(tag)}`}>
           #{tag}
         </a>
       ))}

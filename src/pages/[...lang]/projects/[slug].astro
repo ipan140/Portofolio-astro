@@ -6,7 +6,11 @@ import {
   type Language,
 } from "../../../i18n";
 import BlogLayout from "../../../layouts/BlogLayout.astro";
-import { getProjects, getProjectSlug, type Project } from "../../../data/projects";
+import {
+  getProjects,
+  getProjectSlug,
+  type Project,
+} from "../../../data/projects";
 
 export function getStaticPaths() {
   const projects = getProjects();
@@ -42,25 +46,23 @@ const projectsPath = localizePath(lang, "/projects/");
     </a>
 
     <div class="detail-thumb">
-      {
-        project.image ? (
-          <img
-            src={project.image}
-            alt={project.name}
-            loading="eager"
-            decoding="async"
-          />
-        ) : (
-          <div class="detail-thumb-fallback">
-            <span class={`detail-thumb-icon ${project.icon}`} />
-            <span class="detail-thumb-hint">
-              {lang === "es"
-                ? "Tambahkan gambar di public/images/projects/"
-                : "Add screenshot in public/images/projects/"}
-            </span>
-          </div>
-        )
-      }
+      {project.image ? (
+        <img
+          src={project.image}
+          alt={project.name}
+          loading="eager"
+          decoding="async"
+        />
+      ) : (
+        <div class="detail-thumb-fallback">
+          <span class={`detail-thumb-icon ${project.icon}`} />
+          <span class="detail-thumb-hint">
+            {lang === "es"
+              ? "Tambahkan gambar di public/images/projects/"
+              : "Add screenshot in public/images/projects/"}
+          </span>
+        </div>
+      )}
     </div>
 
     <div class="detail-body">
@@ -75,48 +77,41 @@ const projectsPath = localizePath(lang, "/projects/");
       <section class="detail-section">
         <h2>{lang === "es" ? "Teknologi" : "Tech Stack"}</h2>
         <ul class="detail-tags">
-          {project.tech.map((item) => <li>{item}</li>)}
+          {project.tech.map((item) => (
+            <li>{item}</li>
+          ))}
         </ul>
       </section>
 
       <div class="detail-actions">
-        {
-          project.url ? (
-            <a
-              class="btn-primary"
-              href={project.url}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span class="icon-[simple-icons--github]" aria-hidden="true" />
-              <span>
-                {lang === "es" ? "Lihat di GitHub" : "View on GitHub"}
-              </span>
-              <span
-                class="icon-[lucide--arrow-up-right]"
-                aria-hidden="true"
-              />
-            </a>
-          ) : (
-            <span class="btn-private">
-              <span class="icon-[lucide--lock]" aria-hidden="true" />
-              <span>Private Repository</span>
-            </span>
-          )
-        }
-        {
-          project.homepage && (
-            <a
-              class="btn-secondary"
-              href={project.homepage}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span class="icon-[lucide--globe]" aria-hidden="true" />
-              <span>Live Demo</span>
-            </a>
-          )
-        }
+        {project.url ? (
+          <a
+            class="btn-primary"
+            href={project.url}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span class="icon-[simple-icons--github]" aria-hidden="true" />
+            <span>{lang === "es" ? "Lihat di GitHub" : "View on GitHub"}</span>
+            <span class="icon-[lucide--arrow-up-right]" aria-hidden="true" />
+          </a>
+        ) : (
+          <span class="btn-private">
+            <span class="icon-[lucide--lock]" aria-hidden="true" />
+            <span>Private Repository</span>
+          </span>
+        )}
+        {project.homepage && (
+          <a
+            class="btn-secondary"
+            href={project.homepage}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span class="icon-[lucide--globe]" aria-hidden="true" />
+            <span>Live Demo</span>
+          </a>
+        )}
       </div>
     </div>
   </article>

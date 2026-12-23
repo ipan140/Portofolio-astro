@@ -19,12 +19,11 @@ const reposPath = localizePath(props.lang, "/repos/");
   <section class="card profile-card">
     <a :href="projectsPath" class="avatar-link"
       ><img
-        :src="avatar.src"
-        :srcset="avatar.srcset"
+        src="/img1.jpeg"
         :alt="personalInfo.name"
-        width="64"
-        height="64"
-        loading="lazy"
+        width="88"
+        height="88"
+        loading="eager"
         decoding="async"
     /></a>
     <h2>{{ personalInfo.name }}</h2>
