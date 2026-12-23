@@ -46,18 +46,20 @@ const topLanguages = [...langCounts.entries()].sort((a, b) => b[1] - a[1]);
       <span class="icon-[lucide--code-2]" aria-hidden="true"></span>
       Languages
     </h2>
-    {topLanguages.map(([language, count]) => (
-      <a href={reposPath}>
-        <span class="lang-name">
-          <span
-            class={`lang-icon ${getLanguageIcon(language === "Other" ? null : language)}`}
-            aria-hidden="true"
-          ></span>
-          {language}
-        </span>
-        <span>{count} repos</span>
-      </a>
-    ))}
+    <div class="lang-list">
+      {topLanguages.map(([language, count]) => (
+        <a href={reposPath}>
+          <span class="lang-name">
+            <span
+              class={`lang-icon ${getLanguageIcon(language === "Other" ? null : language)}`}
+              aria-hidden="true"
+            ></span>
+            {language}
+          </span>
+          <span>{count} repos</span>
+        </a>
+      ))}
+    </div>
   </section>
 </aside>
 <style>
@@ -83,7 +85,12 @@ const topLanguages = [...langCounts.entries()].sort((a, b) => b[1] - a[1]);
     color: var(--muted);
     font-size: 12.5px;
   }
-  .archive-panel > a {
+  .lang-list {
+    max-height: 260px;
+    overflow-y: auto;
+    padding-right: 4px;
+  }
+  .lang-list > a {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
@@ -91,7 +98,7 @@ const topLanguages = [...langCounts.entries()].sort((a, b) => b[1] - a[1]);
     padding: 5px 0;
     font-size: 14.5px;
   }
-  .archive-panel > a span:last-child {
+  .lang-list > a span:last-child {
     white-space: nowrap;
     color: var(--muted);
     font-size: 13px;
@@ -105,10 +112,10 @@ const topLanguages = [...langCounts.entries()].sort((a, b) => b[1] - a[1]);
     font-size: 15px;
     color: var(--muted);
   }
-  .archive-panel > a:hover .lang-icon {
+  .lang-list > a:hover {
     color: var(--accent);
   }
-  .archive-panel > a:hover {
+  .lang-list > a:hover .lang-icon {
     color: var(--accent);
   }
 </style>

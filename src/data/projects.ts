@@ -16,6 +16,13 @@ export interface Project {
 
 export const GITHUB_USERNAME = "ipan140";
 
+export function getProjectSlug(name: string): string {
+  return name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
 /**
  * Curated projects (FE + BE repositories combined into unified projects).
  * To add a screenshot for any project, place the file in `public/images/projects/`

@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { computed, ref } from "vue";
-import type { Project } from "../../data/projects";
+import { computed, onMounted, ref } from "vue";
+import { getProjectSlug, type Project } from "../../data/projects";
 
 const props = defineProps<{
   projects: Project[];
@@ -11,6 +11,18 @@ const props = defineProps<{
 
 const query = ref("");
 const activeTab = ref("All");
+
+onMounted(() => {
+  const params = new URLSearchParams(window.location.search);
+  const categoryParam = params.get("category");
+  const tagParam = params.get("tag");
+  if (categoryParam) {
+    activeTab.value = categoryParam;
+  }
+  if (tagParam) {
+    query.value = tagParam;
+  }
+});
 
 const normalizeType = (type?: string): string => {
   if (!type) return "Other";
@@ -96,14 +108,11 @@ const filteredProjects = computed(() => {
 
     <div v-else class="feed-scroll">
       <div class="feed-list">
-        <component
-          :is="project.url ? 'a' : 'article'"
+        <a
           v-for="project in filteredProjects"
           :key="project.name"
           class="card project-row"
-          :href="project.url"
-          :target="project.url ? '_blank' : undefined"
-          :rel="project.url ? 'noopener noreferrer' : undefined"
+          :href="`/projects/${getProjectSlug(project.name)}/`"
         >
           <div class="row-thumb" aria-hidden="true">
             <img
@@ -130,17 +139,13 @@ const filteredProjects = computed(() => {
                   # {{ item }}
                 </li>
               </ul>
-              <span v-if="project.url" class="row-link">
-                GitHub
-                <span
-                  class="icon-[lucide--arrow-up-right]"
-                  aria-hidden="true"
-                />
+              <span class="row-link">
+                Details
+                <span class="icon-[lucide--arrow-right]" aria-hidden="true" />
               </span>
-              <span v-else class="row-private">Private Repo</span>
             </div>
           </div>
-        </component>
+        </a>
       </div>
     </div>
   </div>
@@ -249,7 +254,7 @@ const filteredProjects = computed(() => {
 .feed-scroll {
   max-height: 680px;
   overflow-y: auto;
-  padding-right: 6px;
+  padding: 4px 6px 4px 2px;
 }
 
 .feed-list {

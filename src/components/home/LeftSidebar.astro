@@ -61,7 +61,7 @@ const projectTags = [...tagCounts.entries()]
       {t("sidebar.categories")}
     </h2>
     {projectCategories.map(([category, count]) => (
-      <a href={`${projectsPath}`}>
+      <a href={`${projectsPath}?category=${encodeURIComponent(category)}`}>
         <span>
           <span class="icon-[lucide--layers]" aria-hidden="true"></span>
           {category}
@@ -77,8 +77,11 @@ const projectTags = [...tagCounts.entries()]
     </h2>
     <div class="tag-cloud">
       {projectTags.map((tag) => (
-        <a class="chip" href={`${projectsPath}`}>
-          {tag}
+        <a
+          class="chip"
+          href={`${projectsPath}?tag=${encodeURIComponent(tag)}`}
+        >
+          #{tag}
         </a>
       ))}
     </div>
@@ -115,5 +118,8 @@ const projectTags = [...tagCounts.entries()]
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
+    max-height: 210px;
+    overflow-y: auto;
+    padding-right: 4px;
   }
 </style>

@@ -284,21 +284,110 @@ const jsonLd = JSON.stringify({
       </main>
     </MainContainer>
     <footer class="site-footer">
-      <div class="shell">
+      <div class="shell footer-inner">
         <span class="footer-mark">
-          © {new Date().getFullYear()} {personalInfo.englishName}
+          © {new Date().getFullYear()}{" "}
+          <strong class="footer-author">Ivano Rossi Sugiyanto</strong>. Built
+          with Astro, Vue 3 &amp; Tailwind v4.
         </span>
-        <nav aria-label={t("footer.links")}>
+        <span class="footer-status">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Available for projects</span>
+        </span>
+        <nav class="footer-socials" aria-label={t("footer.links")}>
+          <a
+            href="https://cv-portofolio-ivano.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="CV & Portfolio"
+            title="CV & Portfolio"
+          >
+            <span class="icon-[lucide--file-user]" aria-hidden="true"></span>
+          </a>
+          <a
+            href="https://linkedin.com/in/ivano-rossi-sugiyanto"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+            title="LinkedIn"
+          >
+            <span class="icon-[simple-icons--linkedin]" aria-hidden="true"></span>
+          </a>
           <a
             href={personalInfo.github}
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="GitHub"
+            title="GitHub"
           >
-            GitHub
+            <span class="icon-[simple-icons--github]" aria-hidden="true"></span>
+          </a>
+          <a
+            href="https://instagram.com/ipanrossi"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram"
+            title="Instagram"
+          >
+            <span class="icon-[simple-icons--instagram]" aria-hidden="true"></span>
+          </a>
+          <a
+            href="https://twitter.com/ivanorossi_x"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="X"
+            title="X"
+          >
+            <span class="icon-[simple-icons--x]" aria-hidden="true"></span>
           </a>
         </nav>
       </div>
     </footer>
+    <style>
+      .footer-inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+      }
+      .footer-author {
+        color: var(--accent);
+        font-weight: 600;
+      }
+      .footer-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .status-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #22c55e;
+        box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.22);
+      }
+      .footer-socials {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .footer-socials a {
+        display: inline-flex;
+        align-items: center;
+        font-size: 15px;
+        color: var(--muted);
+        transition: color 0.15s ease;
+      }
+      .footer-socials a:hover {
+        color: var(--accent);
+      }
+    </style>
     <button
       class="back-top"
       id="back-top"
