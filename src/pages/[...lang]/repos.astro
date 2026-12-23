@@ -1,6 +1,7 @@
 ---
 import { languagePaths } from "../../i18n";
 import BlogLayout from "../../layouts/BlogLayout.astro";
+import ContributionCalendar from "../../components/projects/ContributionCalendar.vue";
 import RepoGrid from "../../components/projects/RepoGrid.vue";
 import { GITHUB_USERNAME, getProjects } from "../../data/projects";
 import { fetchGitHubProjects } from "../../lib/github";
@@ -15,5 +16,16 @@ const repos = await fetchGitHubProjects(GITHUB_USERNAME, fallbackRepos, {});
   description={`All public GitHub repositories by @${GITHUB_USERNAME}.`}
   heroTitle="Repositories"
 >
-  <RepoGrid client:load repos={repos} username={GITHUB_USERNAME} />
+  <div class="repos-stack">
+    <ContributionCalendar client:load username={GITHUB_USERNAME} />
+    <RepoGrid client:load repos={repos} username={GITHUB_USERNAME} />
+  </div>
 </BlogLayout>
+
+<style>
+  .repos-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+</style>
