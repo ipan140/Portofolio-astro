@@ -1,19 +1,23 @@
 <script setup lang="ts">
 import { localizePath, useTranslations, type Language } from "../../i18n";
 import { getPersonalInfo } from "../../config";
-import { getTags, type PostSummary } from "../../lib/posts";
+
 const props = defineProps<{
-  posts: PostSummary[];
+  projectCount: number;
+  categoryCount: number;
+  tagCount: number;
   lang: Language;
   avatar: { src: string; srcset: string };
 }>();
+
 const t = useTranslations(props.lang);
 const personalInfo = getPersonalInfo(props.lang);
-const postsPath = localizePath(props.lang, "/posts/");
+const projectsPath = localizePath(props.lang, "/projects/");
+const reposPath = localizePath(props.lang, "/repos/");
 </script>
 <template>
   <section class="card profile-card">
-    <a :href="localizePath(lang, '/about/')" class="avatar-link"
+    <a :href="projectsPath" class="avatar-link"
       ><img
         :src="avatar.src"
         :srcset="avatar.srcset"
@@ -26,14 +30,14 @@ const postsPath = localizePath(props.lang, "/posts/");
     <h2>{{ personalInfo.name }}</h2>
     <p class="profile-role">{{ personalInfo.role }}</p>
     <div class="profile-stats">
-      <a :href="postsPath"
-        ><strong>{{ posts.length }}</strong
-        ><span>{{ t("nav.posts") }}</span></a
-      ><a :href="postsPath"
-        ><strong>{{ new Set(posts.map((p) => p.category)).size }}</strong
+      <a :href="projectsPath"
+        ><strong>{{ projectCount }}</strong
+        ><span>{{ t("nav.projects") }}</span></a
+      ><a :href="projectsPath"
+        ><strong>{{ categoryCount }}</strong
         ><span>{{ t("common.categories") }}</span></a
-      ><a :href="`${postsPath}#tags`"
-        ><strong>{{ getTags(props.posts).length }}</strong
+      ><a :href="reposPath"
+        ><strong>{{ tagCount }}</strong
         ><span>{{ t("common.tags") }}</span></a
       >
     </div>

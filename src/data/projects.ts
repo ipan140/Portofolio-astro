@@ -1,28 +1,413 @@
-import { type Language } from "../i18n";
-
 export interface Project {
   name: string;
   description: string;
-  url: string;
+  url?: string;
   icon: string;
+  /** Type/category badge, e.g. "Fullstack (FE + BE)", "Backend", "Frontend" */
+  type?: string;
+  /** Optional thumbnail path inside /public, e.g. "/images/projects/clipper-studio.png" */
+  image?: string;
   tech: string[];
   status: string;
+  homepage?: string;
+  stars?: number;
+  language?: string;
 }
 
-// Example projects. Replace these with your own, or remove the "Projects"
-// entry from navigation in src/site.config.json if you don't need the page.
-export function getProjects(lang: Language): Project[] {
-  const es = lang === "es";
+export const GITHUB_USERNAME = "ipan140";
+
+/**
+ * Curated projects (FE + BE repositories combined into unified projects).
+ * To add a screenshot for any project, place the file in `public/images/projects/`
+ * and uncomment / set `image: "/images/projects/your-file.png"` on that item.
+ */
+export function getProjects(): Project[] {
   return [
     {
-      name: "Grimorio",
-      description: es
-        ? "La plantilla de blog con la que está hecho este sitio: Astro, bilingüe y centrada en el contenido."
-        : "The blog template this site is built with: Astro, bilingual, and content-first.",
-      url: "https://github.com/sud0pls/Grimorio-astro",
-      icon: "icon-[simple-icons--astro]",
-      tech: ["Astro", "Vue", "TypeScript"],
-      status: es ? "Plantilla de ejemplo" : "Example project",
+      name: "Clipper Studio — AI Video Repurposing & Clipping Engine",
+      type: "Fullstack (FE + BE)",
+      url: "https://github.com/ipan140/Fe-Vidio-cliper",
+      icon: "icon-[lucide--video]",
+      description:
+        "Platform AI Video Repurposing yang mengubah video panjang menjadi klip vertikal (9:16, 4:5, 1:1) dengan multi-provider AI, FFmpeg, frontend TypeScript, dan backend Go (Echo, PostgreSQL, Redis, RabbitMQ).",
+      tech: [
+        "TypeScript",
+        "Go (Golang)",
+        "Echo v4",
+        "PostgreSQL",
+        "Redis",
+        "RabbitMQ",
+        "FFmpeg",
+      ],
+      status: "Fullstack (FE + BE)",
+    },
+    {
+      name: "Scraper Rust — Modular WebDriver Scraper Engine",
+      type: "Backend & Automation",
+      url: "https://github.com/ipan140/Scraping-rust",
+      icon: "icon-[lucide--zap]",
+      description:
+        "Web scraper modular berbasis Rust dan WebDriver (thirtyfour) dengan konfigurasi YAML, isolasi error per kategori, screenshot otomatis, Docker, serta ekspor JSON, JSONL, dan CSV.",
+      tech: ["Rust", "WebDriver", "thirtyfour", "YAML", "Docker", "CLI"],
+      status: "Backend & Automation",
+    },
+    {
+      name: "Testron Studio (Browser Tester) — Automated Browser & API Testing",
+      type: "Fullstack (FE + BE)",
+      url: "https://github.com/ipan140/Fe-Browser-Tester",
+      icon: "icon-[lucide--globe]",
+      description:
+        "Platform Automated Browser & API Testing (Testron Studio) dengan frontend Astro + Tailwind CSS serta backend Rust + Axum, SQLx (PostgreSQL), Redis, dan thirtyfour (W3C WebDriver).",
+      tech: [
+        "Astro",
+        "Tailwind CSS",
+        "Rust",
+        "Axum",
+        "PostgreSQL",
+        "Redis",
+        "WebDriver",
+      ],
+      status: "Fullstack (FE + BE)",
+    },
+    {
+      name: "Media Server — Personal Cloud Storage & Media Engine",
+      type: "Backend",
+      url: "https://github.com/ipan140/media-server",
+      icon: "icon-[lucide--cloud-upload]",
+      description:
+        "Personal cloud storage & media management backend berbasis Rust (Axum), PostgreSQL (SQLx), WebSocket, OpenAPI, chunked upload, PDF merge/split, dan integrasi Midtrans.",
+      tech: ["Rust", "Axum", "PostgreSQL", "SQLx", "WebSocket", "Midtrans"],
+      status: "Backend",
+    },
+    {
+      name: "Omnichannel Sync — Multi-Marketplace Engine",
+      type: "Backend",
+      url: "https://github.com/ipan140/BE-omnichannel-sync",
+      icon: "icon-[lucide--refresh-cw]",
+      description:
+        "Backend API sinkronisasi stok, harga, dan pesanan multi-marketplace (Shopee, TikTok Shop, Lazada) menggunakan Bun, Elysia, Prisma 7, PostgreSQL, serta enkripsi AES-256-GCM.",
+      tech: ["Bun", "Elysia", "TypeScript", "Prisma 7", "PostgreSQL", "OpenAPI"],
+      status: "Backend",
+    },
+    {
+      name: "Finance Tracker API — Modular Monolith",
+      type: "Backend",
+      url: "https://github.com/ipan140/BE-finance-tracker",
+      icon: "icon-[lucide--wallet]",
+      description:
+        "Backend Modular Monolith Clean Layered (N-Tier) untuk manajemen keuangan, anggaran, portofolio aset, & webhook mutasi menggunakan Bun, Elysia, Prisma, dan PostgreSQL.",
+      tech: ["Bun", "Elysia", "TypeScript", "Prisma", "PostgreSQL", "Cron"],
+      status: "Backend",
+    },
+    {
+      name: "ArtCraft Suite — AI Skills & CLI Hub (NPM)",
+      type: "Developer Tools & AI",
+      url: "https://github.com/ipan140/Artcraft-skill",
+      icon: "icon-[lucide--box]",
+      description:
+        "Suite perkakas AI skills & CLI developer hub (npx artcraft-skill) berbasis TypeScript dan Node.js untuk otomasi workflow, design scaffolding, dan manajemen skill arsitektural.",
+      tech: ["TypeScript", "NPM Package", "CLI Tool", "AI Skills", "Node.js"],
+      status: "Developer Tools & AI",
+    },
+    {
+      name: "UltraFast Link Shortener & Telemetry Engine",
+      type: "Fullstack (FE + BE)",
+      url: "https://github.com/ipan140/FE-LinkShortener",
+      icon: "icon-[lucide--link]",
+      description:
+        "Platform URL shortener berkecepatan tinggi dengan smart routing, telemetri analitik real-time, frontend Astro 6 & Tailwind v4, serta backend Go 1.24, PostgreSQL, dan Redis.",
+      tech: ["Astro", "Go (Golang)", "PostgreSQL", "Redis", "Tailwind v4"],
+      status: "Fullstack (FE + BE)",
+    },
+    {
+      name: "Smart Parking System (Monorepo IoT & AI)",
+      type: "IoT & Microservices",
+      url: "https://github.com/ipan140/Smart-Parking",
+      icon: "icon-[lucide--car]",
+      description:
+        "Sistem parkir pintar terintegrasi arsitektur monorepo: IoT & Gate Controller Hub berbasis Go (MQTT, Echo, GORM) dipadukan dengan Core AI Brain berbasis FastAPI Python.",
+      tech: ["Python", "FastAPI", "Go (Golang)", "MQTT", "IoT", "Echo GORM"],
+      status: "IoT & Microservices",
+    },
+    {
+      name: "Learning Bahasa - Aksara Dunia & Audio Engine",
+      type: "Fullstack (FE + BE)",
+      url: "https://github.com/ipan140/Learning-bahasa",
+      icon: "icon-[lucide--languages]",
+      description:
+        "Platform edukasi interaktif untuk mempelajari aksara asing dunia (Jepang, Korea, Arab, dll) dengan audio engine, frontend Astro responsif, dan backend Go Echo v4 Clean 5-Tier.",
+      tech: [
+        "Astro",
+        "Go (Golang)",
+        "Echo v4",
+        "Tailwind CSS",
+        "Clean Architecture",
+      ],
+      status: "Fullstack (FE + BE)",
+    },
+    {
+      name: "Bank Sampah Enterprise Ecosystem",
+      type: "Enterprise Backend",
+      url: "https://github.com/ipan140/Bank-Sampah",
+      icon: "icon-[lucide--recycle]",
+      description:
+        "Ekosistem pengelolaan bank sampah modern berbasis Modular Monolith Architecture dalam Go. Terkompilasi mandiri menjadi single deployable binary dengan performa tinggi.",
+      tech: [
+        "Go (Golang)",
+        "Modular Monolith",
+        "Enterprise",
+        "PostgreSQL",
+        "REST API",
+      ],
+      status: "Enterprise Backend",
+    },
+    {
+      name: "LinkKerjaku - Jobseeker & Recruitment Portal",
+      type: "Fullstack (FE + BE)",
+      url: "https://github.com/ipan140/FE-jobseeker",
+      icon: "icon-[lucide--briefcase]",
+      description:
+        "Portal karir dan pencarian kerja terintegrasi. Menghubungkan pelamar kerja dengan rekruter via filter karir, resume submission, frontend TypeScript, dan backend Laravel Blade.",
+      tech: ["TypeScript", "FastAPI", "Laravel", "Blade", "Job Portal"],
+      status: "Fullstack (FE + BE)",
+    },
+    {
+      name: "ERP Enterprise Resource Planning System",
+      type: "Fullstack (FE + BE)",
+      url: "https://github.com/ipan140/Frontend-ERP",
+      icon: "icon-[lucide--server]",
+      description:
+        "Sistem ERP terpadu untuk otomasi bisnis, inventaris stok, dan manajemen operasional dengan frontend Vue.js interaktif dan backend microservice Go & PHP.",
+      tech: ["Vue.js", "Go (Golang)", "PHP", "PostgreSQL", "MySQL"],
+      status: "Fullstack (FE + BE)",
+    },
+    {
+      name: "POS Point of Sale & Dashboard System",
+      type: "Fullstack (FE + BE)",
+      url: "https://github.com/ipan140/dashboard-POS",
+      icon: "icon-[lucide--shopping-bag]",
+      description:
+        "Sistem kasir dan dashboard manajemen transaksi penjualan POS secara real-time dengan frontend responsif Vue.js dan backend cepat berbasis Go.",
+      tech: ["Vue.js", "Go (Golang)", "REST API", "POS Engine"],
+      status: "Fullstack (FE + BE)",
+    },
+    {
+      name: "Sakai Enterprise Admin Dashboard",
+      type: "Fullstack (FE + BE)",
+      url: "https://github.com/ipan140/Sakai-laravel",
+      icon: "icon-[lucide--layout-dashboard]",
+      description:
+        "Template dashboard administrasi komprehensif mengintegrasikan PrimeVue Sakai dengan backend Laravel RESTful authentication dan CRUD.",
+      tech: ["Vue.js", "Laravel", "PrimeVue", "Admin Panel"],
+      status: "Fullstack (FE + BE)",
+    },
+    {
+      name: "Aplikasi Buku Kas Keuangan",
+      type: "Web Application",
+      url: "https://github.com/ipan140/Aplikasi-Kas",
+      icon: "icon-[lucide--wallet]",
+      description:
+        "Aplikasi pembukuan kas pemasukan dan pengeluaran keuangan usaha dengan laporan neraca otomatis, grafik arus kas, dan manajemen transaksi.",
+      tech: ["PHP", "MySQL", "Cashflow", "Finance"],
+      status: "Web Application",
+    },
+    {
+      name: "Top-Up Game Marketplace Multi-Platform",
+      type: "Fullstack (FE + BE)",
+      url: "https://github.com/ipan140/Top-up-game",
+      icon: "icon-[lucide--ticket]",
+      description:
+        "Platform penjualan voucher game dengan backend Laravel Blade dan integrasi .NET Core untuk pemrosesan transaksi otomatis.",
+      tech: ["Laravel", "Blade", "C#", ".NET Core", "Payment API"],
+      status: "Fullstack (FE + BE)",
+    },
+    {
+      name: ".NET Enterprise Web API Services",
+      type: "Backend API",
+      url: "https://github.com/ipan140/test-api-net",
+      icon: "icon-[lucide--database]",
+      description:
+        "Arsitektur backend Web API enterprise menggunakan C# dan ASP.NET Core dengan Entity Framework, controller endpoint terstandar, dan DTO mapping.",
+      tech: ["C#", ".NET Core", "ASP.NET", "Web API", "REST API"],
+      status: "Backend API",
+    },
+    {
+      name: "Sistem Ujian Sekolah Online (CBT)",
+      type: "Web Application",
+      url: "https://github.com/ipan140/ujian-sekolah",
+      icon: "icon-[lucide--check-square]",
+      description:
+        "Platform Computer-Based Testing (CBT) untuk pelaksanaan ujian sekolah secara real-time, manajemen bank soal, dan kalkulasi nilai otomatis.",
+      tech: ["PHP", "MySQL", "Bootstrap", "CBT Engine"],
+      status: "Web Application",
+    },
+    {
+      name: "Go Backend RESTful Clean Architecture",
+      type: "Backend API",
+      url: "https://github.com/ipan140/belajar-go-backend",
+      icon: "icon-[lucide--code-2]",
+      description:
+        "Eksplorasi implementasi clean architecture, middleware security, otentikasi JWT, dan database ORM pada bahasa pemrograman Go (Golang).",
+      tech: ["Go (Golang)", "REST API", "JWT", "GORM", "Clean Code"],
+      status: "Backend API",
+    },
+    {
+      name: "Sistem Peminjaman Buku Perpustakaan",
+      type: "Web Application",
+      url: "https://github.com/ipan140/Peminjaman-buku",
+      icon: "icon-[lucide--bookmark]",
+      description:
+        "Sistem otomasi perpustakaan untuk katalogisasi buku, pencatatan sirkulasi peminjaman/pengembalian, dan denda keterlambatan.",
+      tech: ["PHP", "MySQL", "CRUD", "Reporting"],
+      status: "Web Application",
+    },
+    {
+      name: "Sistem Antrean Poliklinik & Faskes",
+      type: "Web Application",
+      url: "https://github.com/ipan140/Antrian_poliklinik",
+      icon: "icon-[lucide--users]",
+      description:
+        "Aplikasi antrean faskes poliklinik terstruktur dengan sistem kuota per dokter, pemanggilan nomor tiket, dan status pelayanan real-time.",
+      tech: ["Laravel", "Blade", "MySQL", "Queue System"],
+      status: "Web Application",
+    },
+    {
+      name: "Company Profile Pastijadi Solusindo",
+      type: "Website",
+      url: "https://github.com/ipan140/Company-profil-pastijadi",
+      icon: "icon-[lucide--globe]",
+      description:
+        "Website company profile resmi korporat yang menampilkan portofolio layanan, keunggulan solusi, dan form kontak konsultasi klien.",
+      tech: ["Laravel", "Blade", "Tailwind CSS", "SEO"],
+      status: "Website",
+    },
+    {
+      name: "TBN National Hackathon Project",
+      type: "Innovation",
+      url: "https://github.com/ipan140/TBN-Hackaton",
+      icon: "icon-[lucide--zap]",
+      description:
+        "Proyek inovasi kompetitif yang dirancang dan diimplementasikan dalam batas waktu hackathon guna memecahkan tantangan industri digital.",
+      tech: ["Laravel", "Blade", "UI/UX", "Hackathon"],
+      status: "Innovation",
+    },
+    {
+      name: "Interactive Visual Comic Engine (Ren'Py)",
+      type: "Game Dev",
+      url: "https://github.com/ipan140/visual-comic-renpy",
+      icon: "icon-[lucide--gamepad-2]",
+      description:
+        "Visual novel dan komik interaktif bercabang dengan alur narasi dinamis berbasis mesin Ren'Py dan scripting Python.",
+      tech: ["Ren'Py", "Python", "Game Engine", "Interactive Story"],
+      status: "Game Dev",
+    },
+    {
+      name: "GoFarm Mobile App (Capstone Project)",
+      type: "Mobile & UI/UX",
+      url: "https://github.com/ipan140/Go-farm-mobile",
+      icon: "icon-[lucide--smartphone]",
+      description:
+        "Solusi mobile agrikultur modern untuk menghubungkan petani lokal langsung ke konsumen. Mencakup riset UI/UX dan implementasi React Native.",
+      tech: ["JavaScript", "React Native", "Figma", "UI/UX"],
+      status: "Mobile & UI/UX",
+    },
+    {
+      name: "Smart Urban Farming RFC Telemetry & Monitoring",
+      type: "IoT & Web",
+      url: "https://github.com/ipan140/RFC-CODE",
+      icon: "icon-[lucide--wifi]",
+      description:
+        "Sistem monitoring website dan telemetri IoT untuk Smart Urban Farming RFC Telkom University guna memantau nutrisi dan suhu secara real-time.",
+      tech: ["PHP", "IoT Integration", "MySQL", "Hardware Telemetry"],
+      status: "IoT & Web",
+    },
+    {
+      name: "Interactive Vue Dashboard Analytics & Testing",
+      type: "Frontend",
+      url: "https://github.com/ipan140/dashboard-test-vue",
+      icon: "icon-[lucide--bar-chart-3]",
+      description:
+        "Dashboard analitik interaktif berbasis Vue.js dengan data visualisasi metrik performa, pemantauan status, dan tata letak responsif modern.",
+      tech: ["Vue.js", "Vite", "Tailwind CSS", "Chart Analytics"],
+      status: "Frontend",
+    },
+    {
+      name: "Python Weather & Utilities Suite",
+      type: "Desktop App",
+      url: "https://github.com/ipan140/aplikasi-weather-dan-sebagainya",
+      icon: "icon-[lucide--cloud]",
+      description:
+        "Rangkaian aplikasi utilitas harian berbasis Python yang menyajikan prakiraan cuaca real-time dan kalkulator kegiatan terintegrasi.",
+      tech: ["Python", "Weather API", "Tkinter", "Desktop App"],
+      status: "Desktop App",
+    },
+    {
+      name: "Arcade & Logic Mini Game Suite (Python)",
+      type: "Game Dev & Logic",
+      url: "https://github.com/ipan140/Game-sederhana-python",
+      icon: "icon-[lucide--play]",
+      description:
+        "Koleksi minigame interaktif dan simulasi logika arcade berbasis bahasa Python dengan struktur event-driven dan loop permainan.",
+      tech: ["Python", "Game Loop", "Algorithm", "Arcade"],
+      status: "Game Dev & Logic",
+    },
+    {
+      name: "Cloud Computing & Virtualization Architecture",
+      type: "Cloud & System",
+      url: "https://github.com/ipan140/Komputasi_awan_1",
+      icon: "icon-[lucide--cloud-cog]",
+      description:
+        "Implementasi arsitektur komputasi awan, virtualisasi server, dan pengujian throughput jaringan berbasis server backend terdistribusi.",
+      tech: ["PHP", "Cloud Architecture", "Networking", "Virtualization"],
+      status: "Cloud & System",
+    },
+    {
+      name: "Responsive Framework & Web Component Clone",
+      type: "Frontend",
+      url: "https://github.com/ipan140/bootstrap-clone",
+      icon: "icon-[lucide--palette]",
+      description:
+        "Eksplorasi rancang bangun sistem grid responsif, flexbox utility classes, dan komponen UI modern menyerupai standar Bootstrap.",
+      tech: ["HTML5", "CSS3", "Grid System", "Responsive UI"],
+      status: "Frontend",
+    },
+    {
+      name: "Tugas Besar Desain Web & Styling Eksplorasi",
+      type: "Frontend",
+      url: "https://github.com/ipan140/tubes",
+      icon: "icon-[lucide--monitor]",
+      description:
+        "Proyek eksplorasi styling CSS murni, responsive layout, typography, dan micro-interaction untuk pengalaman antarmuka web modern.",
+      tech: ["CSS3", "HTML5", "Web Design", "Typography"],
+      status: "Frontend",
+    },
+    {
+      name: "Personal Portfolio & Interactive CV (Vue 3 + Vite)",
+      type: "Frontend",
+      url: "https://github.com/ipan140/Portofolio-vue",
+      icon: "icon-[lucide--id-card]",
+      description:
+        "Website portofolio interaktif dan CV digital bertenaga Vue 3, Vite, Tailwind CSS, PrimeVue, dan live GitHub API telemetry.",
+      tech: ["Vue 3", "TypeScript", "Tailwind CSS", "Vite", "PrimeVue"],
+      status: "Frontend",
+    },
+    {
+      name: "Sistem Informasi PPDB Online",
+      type: "Fullstack (FE + BE)",
+      icon: "icon-[lucide--graduation-cap]",
+      description:
+        "Penerimaan Peserta Didik Baru (PPDB) online dengan modul pendaftaran calon siswa, verifikasi berkas digital, dan kalkulasi ranking otomatis.",
+      tech: ["Vue.js", "TypeScript", "REST API", "MySQL", "Private Repo"],
+      status: "Private Repo",
+    },
+    {
+      name: "Sistem Pengajuan Surat RT/RW",
+      type: "Fullstack (FE + BE)",
+      icon: "icon-[lucide--building-2]",
+      description:
+        "Platform administrasi mandiri warga RT/RW terpadu. Menggabungkan frontend Astro modern yang cepat dan backend REST API TypeScript yang scalable.",
+      tech: ["Astro", "TypeScript", "Tailwind CSS", "REST API", "Private Repo"],
+      status: "Private Repo",
     },
   ];
 }

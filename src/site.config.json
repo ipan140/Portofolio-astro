@@ -1,49 +1,41 @@
 {
   "site": {
-    "name": "Grimorio",
-    "logoText": "Grimorio",
+    "name": "Ivano Rossi Sugiyanto",
+    "logoText": "Ivano Rossi",
     "favicon": "/favicon.ico",
     "keywords": {
       "es": [
-        "Grimorio",
-        "plantilla Astro",
-        "blog de seguridad",
-        "seguridad ofensiva",
-        "Hack The Box"
+        "Ivano Rossi Sugiyanto",
+        "Portfolio",
+        "Software Developer",
+        "UI/UX Designer",
+        "Astro"
       ],
       "en": [
-        "Grimorio",
-        "Astro theme",
-        "security blog",
-        "offensive security",
-        "Hack The Box"
+        "Ivano Rossi Sugiyanto",
+        "Portfolio",
+        "Software Developer",
+        "UI/UX Designer",
+        "Astro"
       ]
     }
   },
   "author": {
     "name": {
-      "es": "Grimorio",
-      "en": "Grimorio"
+      "es": "Ivano Rossi Sugiyanto",
+      "en": "Ivano Rossi Sugiyanto"
     },
-    "handle": "Grimorio",
-    "github": "https://github.com/sud0pls/Grimorio-astro"
+    "handle": "ipan140",
+    "github": "https://github.com/ipan140"
   },
   "navigation": [
-    {
-      "label": "nav.home",
-      "url": "/"
-    },
-    {
-      "label": "nav.posts",
-      "url": "/posts/"
-    },
     {
       "label": "nav.projects",
       "url": "/projects/"
     },
     {
-      "label": "nav.about",
-      "url": "/about/"
+      "label": "nav.repos",
+      "url": "/repos/"
     }
   ],
   "socialLinks": [

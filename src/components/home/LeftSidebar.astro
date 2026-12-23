@@ -2,43 +2,71 @@
 import { getLanguageFromPath, localizePath, useTranslations } from "../../i18n";
 import PersonalCard from "./PersonalCard.vue";
 import { getAvatar } from "../../lib/avatar";
-import { categories, getTags, type PostSummary } from "../../lib/posts";
-import { categoryLabel } from "../../data/post-options";
+import { getProjects } from "../../data/projects";
+import type { PostSummary } from "../../lib/posts";
+
 interface Props {
   posts: PostSummary[];
 }
-const { posts } = Astro.props;
+
 const lang = getLanguageFromPath(Astro.url.pathname);
 const t = useTranslations(lang);
-const postsPath = localizePath(lang, "/posts/");
-const tags = getTags(posts);
+const projectsPath = localizePath(lang, "/projects/");
+const projects = getProjects();
+
+const normalizeCategory = (type?: string): string => {
+  if (!type) return "Other";
+  if (type.includes("Fullstack")) return "Fullstack";
+  if (type.includes("Backend")) return "Backend";
+  if (type.includes("Frontend") || type.includes("Website")) return "Frontend";
+  if (type.includes("Web Application")) return "Web App";
+  if (type.includes("IoT") || type.includes("AI") || type.includes("Developer"))
+    return "IoT & AI";
+  if (type.includes("Mobile")) return "Mobile";
+  if (type.includes("Game")) return "Game Dev";
+  return type;
+};
+
+const categoryCounts = new Map<string, number>();
+const tagCounts = new Map<string, number>();
+for (const p of projects) {
+  const cat = normalizeCategory(p.type);
+  categoryCounts.set(cat, (categoryCounts.get(cat) ?? 0) + 1);
+  for (const tag of p.tech) {
+    tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1);
+  }
+}
+
+const projectCategories = [...categoryCounts.entries()]
+  .sort((a, b) => b[1] - a[1])
+  .slice(0, 6);
+
+const projectTags = [...tagCounts.entries()]
+  .sort((a, b) => b[1] - a[1])
+  .slice(0, 12)
+  .map(([tag]) => tag);
 ---
 
 <aside class="left-sidebar" aria-label={t("sidebar.profile")}>
-  <PersonalCard posts={posts} lang={lang} avatar={await getAvatar(64)} />
+  <PersonalCard
+    projectCount={projects.length}
+    categoryCount={categoryCounts.size}
+    tagCount={tagCounts.size}
+    lang={lang}
+    avatar={await getAvatar(64)}
+  />
   <section class="card panel category-panel">
     <h2 class="panel-title">
       <span class="icon-[lucide--folder]" aria-hidden="true"></span>
       {t("sidebar.categories")}
     </h2>
-    {categories.map((category, index) => (
-      <a href={`${postsPath}?category=${encodeURIComponent(category)}`}>
+    {projectCategories.map(([category, count]) => (
+      <a href={`${projectsPath}`}>
         <span>
-          <span
-            class={
-              [
-                "icon-[simple-icons--hackthebox]",
-                "icon-[lucide--award]",
-                "icon-[lucide--binary]",
-              ][index]
-            }
-            aria-hidden="true"
-          ></span>
-          {categoryLabel(lang, category)}
+          <span class="icon-[lucide--layers]" aria-hidden="true"></span>
+          {category}
         </span>
-        <span class="category-count">
-          {posts.filter((post) => post.category === category).length}
-        </span>
+        <span class="category-count">{count}</span>
       </a>
     ))}
   </section>
@@ -48,8 +76,8 @@ const tags = getTags(posts);
       {t("sidebar.tags")}
     </h2>
     <div class="tag-cloud">
-      {tags.map((tag) => (
-        <a class="chip" href={`${postsPath}?tag=${encodeURIComponent(tag)}`}>
+      {projectTags.map((tag) => (
+        <a class="chip" href={`${projectsPath}`}>
           {tag}
         </a>
       ))}

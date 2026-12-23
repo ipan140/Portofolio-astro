@@ -1,15 +1,25 @@
 ---
-import { getLanguage, languagePaths } from "../../i18n";
+import { getLanguage, languagePaths, useTranslations } from "../../i18n";
 import BlogLayout from "../../layouts/BlogLayout.astro";
-import PostFeed from "../../components/posts/PostFeed.vue";
-import PostListFallback from "../../components/posts/PostListFallback.astro";
-import { getPosts, summarize } from "../../lib/posts";
+import ProjectFeed from "../../components/projects/ProjectFeed.vue";
+import { GITHUB_USERNAME, getProjects } from "../../data/projects";
+
 export const getStaticPaths = languagePaths;
 const lang = getLanguage(Astro.params.lang);
-const posts = (await getPosts(lang)).map(summarize);
+const t = useTranslations(lang);
+const projects = getProjects();
 ---
 
-<BlogLayout home pageType="CollectionPage">
-  <PostFeed posts={posts} lang={lang} client:load />
-  <PostListFallback posts={posts} />
+<BlogLayout
+  title={t("projects.heading")}
+  description={t("meta.projectsDescription")}
+  heroTitle={t("projects.heroTitle")}
+>
+  <ProjectFeed
+    client:load
+    projects={projects}
+    username={GITHUB_USERNAME}
+    heading={t("projects.heading")}
+    description={t("projects.description")}
+  />
 </BlogLayout>

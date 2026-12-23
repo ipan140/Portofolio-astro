@@ -97,9 +97,9 @@ onUnmounted(() => {
           :href="otherLanguageUrl"
           :hreflang="otherLanguage"
           :lang="otherLanguage"
-          :aria-label="`${otherLanguage.toUpperCase()} · ${t('nav.language')}`"
+          :aria-label="`${otherLanguage === 'es' ? 'ID' : otherLanguage.toUpperCase()} · ${t('nav.language')}`"
           :title="t('nav.language')"
-          >{{ otherLanguage.toUpperCase() }}</a
+          >{{ otherLanguage === "es" ? "ID" : otherLanguage.toUpperCase() }}</a
         >
         <button
           class="icon-button"

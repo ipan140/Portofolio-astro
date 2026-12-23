@@ -1,0 +1,19 @@
+---
+import { languagePaths } from "../../i18n";
+import BlogLayout from "../../layouts/BlogLayout.astro";
+import RepoGrid from "../../components/projects/RepoGrid.vue";
+import { GITHUB_USERNAME, getProjects } from "../../data/projects";
+import { fetchGitHubProjects } from "../../lib/github";
+
+export const getStaticPaths = languagePaths;
+const fallbackRepos = getProjects().filter((p) => Boolean(p.url));
+const repos = await fetchGitHubProjects(GITHUB_USERNAME, fallbackRepos, {});
+---
+
+<BlogLayout
+  title="Repositories"
+  description={`All public GitHub repositories by @${GITHUB_USERNAME}.`}
+  heroTitle="Repositories"
+>
+  <RepoGrid client:load repos={repos} username={GITHUB_USERNAME} />
+</BlogLayout>
