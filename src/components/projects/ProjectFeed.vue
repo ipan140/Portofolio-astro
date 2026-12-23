@@ -64,10 +64,7 @@ const filteredProjects = computed(() => {
         {{ projects.length }} curated projects. {{ description }}
       </p>
       <div class="search-box">
-        <span
-          class="search-icon icon-[lucide--search]"
-          aria-hidden="true"
-        />
+        <span class="search-icon icon-[lucide--search]" aria-hidden="true" />
         <input
           v-model="query"
           type="search"
@@ -99,51 +96,51 @@ const filteredProjects = computed(() => {
 
     <div v-else class="feed-scroll">
       <div class="feed-list">
-      <component
-        :is="project.url ? 'a' : 'article'"
-        v-for="project in filteredProjects"
-        :key="project.name"
-        class="card project-row"
-        :href="project.url"
-        :target="project.url ? '_blank' : undefined"
-        :rel="project.url ? 'noopener noreferrer' : undefined"
-      >
-        <div class="row-thumb" aria-hidden="true">
-          <img
-            v-if="project.image"
-            :src="project.image"
-            :alt="project.name"
-            loading="lazy"
-            decoding="async"
-          />
-          <div v-else class="row-thumb-fallback">
-            <span class="row-thumb-icon" :class="project.icon" />
+        <component
+          :is="project.url ? 'a' : 'article'"
+          v-for="project in filteredProjects"
+          :key="project.name"
+          class="card project-row"
+          :href="project.url"
+          :target="project.url ? '_blank' : undefined"
+          :rel="project.url ? 'noopener noreferrer' : undefined"
+        >
+          <div class="row-thumb" aria-hidden="true">
+            <img
+              v-if="project.image"
+              :src="project.image"
+              :alt="project.name"
+              loading="lazy"
+              decoding="async"
+            />
+            <div v-else class="row-thumb-fallback">
+              <span class="row-thumb-icon" :class="project.icon" />
+            </div>
           </div>
-        </div>
 
-        <div class="row-content">
-          <div class="row-meta">
-            <span class="row-lang">{{ project.type || "Project" }}</span>
+          <div class="row-content">
+            <div class="row-meta">
+              <span class="row-lang">{{ project.type || "Project" }}</span>
+            </div>
+            <h3 class="row-title">{{ project.name }}</h3>
+            <p class="row-desc">{{ project.description }}</p>
+            <div class="row-footer">
+              <ul class="row-tags" aria-hidden="true">
+                <li v-for="item in project.tech.slice(0, 4)" :key="item">
+                  # {{ item }}
+                </li>
+              </ul>
+              <span v-if="project.url" class="row-link">
+                GitHub
+                <span
+                  class="icon-[lucide--arrow-up-right]"
+                  aria-hidden="true"
+                />
+              </span>
+              <span v-else class="row-private">Private Repo</span>
+            </div>
           </div>
-          <h3 class="row-title">{{ project.name }}</h3>
-          <p class="row-desc">{{ project.description }}</p>
-          <div class="row-footer">
-            <ul class="row-tags" aria-hidden="true">
-              <li v-for="item in project.tech.slice(0, 4)" :key="item">
-                # {{ item }}
-              </li>
-            </ul>
-            <span v-if="project.url" class="row-link">
-              GitHub
-              <span
-                class="icon-[lucide--arrow-up-right]"
-                aria-hidden="true"
-              />
-            </span>
-            <span v-else class="row-private">Private Repo</span>
-          </div>
-        </div>
-      </component>
+        </component>
       </div>
     </div>
   </div>

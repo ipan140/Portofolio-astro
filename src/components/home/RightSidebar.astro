@@ -1,7 +1,7 @@
 ---
 import { getLanguageFromPath, localizePath, useTranslations } from "../../i18n";
 import { GITHUB_USERNAME, getProjects } from "../../data/projects";
-import { fetchGitHubProjects } from "../../lib/github";
+import { fetchGitHubProjects, getLanguageIcon } from "../../lib/github";
 import type { PostSummary } from "../../lib/posts";
 
 interface Props {
@@ -19,9 +19,7 @@ for (const repo of repos) {
   const l = repo.language || repo.tech[0] || "Other";
   langCounts.set(l, (langCounts.get(l) ?? 0) + 1);
 }
-const topLanguages = [...langCounts.entries()]
-  .sort((a, b) => b[1] - a[1])
-  .slice(0, 6);
+const topLanguages = [...langCounts.entries()].sort((a, b) => b[1] - a[1]);
 ---
 
 <aside class="right-sidebar" aria-label={t("sidebar.activity")}>
@@ -50,7 +48,13 @@ const topLanguages = [...langCounts.entries()]
     </h2>
     {topLanguages.map(([language, count]) => (
       <a href={reposPath}>
-        <span>{language}</span>
+        <span class="lang-name">
+          <span
+            class={`lang-icon ${getLanguageIcon(language === "Other" ? null : language)}`}
+            aria-hidden="true"
+          ></span>
+          {language}
+        </span>
         <span>{count} repos</span>
       </a>
     ))}
@@ -91,6 +95,18 @@ const topLanguages = [...langCounts.entries()]
     white-space: nowrap;
     color: var(--muted);
     font-size: 13px;
+  }
+  .lang-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .lang-icon {
+    font-size: 15px;
+    color: var(--muted);
+  }
+  .archive-panel > a:hover .lang-icon {
+    color: var(--accent);
   }
   .archive-panel > a:hover {
     color: var(--accent);

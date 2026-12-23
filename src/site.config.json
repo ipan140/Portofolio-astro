@@ -44,12 +44,6 @@
       "label": "",
       "icon": "icon-[simple-icons--github]",
       "url": "$author.github"
-    },
-    {
-      "name": "RSS",
-      "label": "common.rss",
-      "icon": "icon-[lucide--rss]",
-      "url": "/rss.xml"
     }
   ],
   "text": {

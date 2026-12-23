@@ -90,7 +90,11 @@ const filteredRepos = computed(() => {
               {{ repo.stars ?? 0 }}
             </span>
             <span v-if="repo.language" class="repo-lang">
-              <span class="repo-lang-icon" :class="repo.icon" aria-hidden="true" />
+              <span
+                class="repo-lang-icon"
+                :class="repo.icon"
+                aria-hidden="true"
+              />
               {{ repo.language }}
             </span>
           </div>

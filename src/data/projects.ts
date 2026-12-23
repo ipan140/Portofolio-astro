@@ -86,7 +86,14 @@ export function getProjects(): Project[] {
       icon: "icon-[lucide--refresh-cw]",
       description:
         "Backend API sinkronisasi stok, harga, dan pesanan multi-marketplace (Shopee, TikTok Shop, Lazada) menggunakan Bun, Elysia, Prisma 7, PostgreSQL, serta enkripsi AES-256-GCM.",
-      tech: ["Bun", "Elysia", "TypeScript", "Prisma 7", "PostgreSQL", "OpenAPI"],
+      tech: [
+        "Bun",
+        "Elysia",
+        "TypeScript",
+        "Prisma 7",
+        "PostgreSQL",
+        "OpenAPI",
+      ],
       status: "Backend",
     },
     {

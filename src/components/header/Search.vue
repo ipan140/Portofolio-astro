@@ -1,16 +1,12 @@
 <script setup lang="ts">
-import {
-  formatDate,
-  localizePath,
-  useTranslations,
-  type Language,
-} from "../../i18n";
-import { categoryLabel } from "../../data/post-options";
+import { localizePath, useTranslations, type Language } from "../../i18n";
+import { getProjects } from "../../data/projects";
 import { ref, computed, onMounted, onUnmounted, nextTick } from "vue";
 import type { PostSummary } from "../../lib/posts";
 const props = defineProps<{ posts: PostSummary[]; lang: Language }>();
 const t = useTranslations(props.lang);
-const postsPath = localizePath(props.lang, "/posts/");
+const projectsPath = localizePath(props.lang, "/projects/");
+const allProjects = getProjects();
 const dialog = ref<HTMLDialogElement>();
 const input = ref<HTMLInputElement>();
 const query = ref("");
@@ -20,21 +16,17 @@ const results = computed(() => {
     .toLocaleLowerCase()
     .split(/\s+/)
     .filter(Boolean);
-  if (!terms.length) return props.posts.slice(0, 4);
-  return props.posts.filter((p) =>
-    terms.every((term) =>
-      [
-        p.title,
-        p.description,
-        p.category,
-        categoryLabel(props.lang, p.category),
-        ...p.tags,
-      ]
-        .join(" ")
-        .toLocaleLowerCase()
-        .includes(term),
-    ),
-  );
+  if (!terms.length) return allProjects.slice(0, 5);
+  return allProjects
+    .filter((p) =>
+      terms.every((term) =>
+        [p.name, p.description, p.type ?? "", ...p.tech]
+          .join(" ")
+          .toLocaleLowerCase()
+          .includes(term),
+      ),
+    )
+    .slice(0, 12);
 });
 let opener: HTMLElement | null = null;
 const open = async () => {
@@ -113,22 +105,24 @@ onUnmounted(() => {
       </p>
       <div class="search-results">
         <a
-          v-for="post in results"
-          :key="post.id"
-          :href="`${postsPath}${post.id}/`"
+          v-for="project in results"
+          :key="project.name"
+          :href="project.url || projectsPath"
+          :target="project.url ? '_blank' : undefined"
+          :rel="project.url ? 'noopener noreferrer' : undefined"
           class="search-result"
           ><span class="result-icon" aria-hidden="true"
-            ><span class="icon-[lucide--file-text]"></span
+            ><span :class="project.icon"></span
           ></span>
           <div>
-            <strong>{{ post.title }}</strong>
+            <strong>{{ project.name }}</strong>
             <p>
-              {{ categoryLabel(lang, post.category) }} ·
-              {{ formatDate(lang, post.date) }}
+              {{ project.type || "Project" }} ·
+              {{ project.tech.slice(0, 3).join(", ") }}
             </p>
           </div>
           <span
-            class="result-arrow icon-[lucide--corner-down-left]"
+            class="result-arrow icon-[lucide--arrow-up-right]"
             aria-hidden="true"
           ></span
         ></a>
