@@ -90,6 +90,8 @@ export async function fetchGitHubProjects(
     }
   }
 
+  if (!repos) return fallback;
+
   return repos
     .filter((repo) => !repo.fork && !repo.archived)
     .map((repo) => {
