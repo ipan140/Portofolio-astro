@@ -1,134 +1,90 @@
-# Grimorio
+# Portfolio — Ivano Rossi Sugiyanto
 
-A fast, bilingual blog theme for Astro, built for writing of any kind: guides, notes, essays, or a dev log. English and Spanish out of the box, light/dark themes, full-text search, and social images generated at build time. No client-side framework runs the page: Vue powers only the few interactive islands, everything else ships as static HTML.
+Website portofolio dan katalog repositori GitHub milik **Ivano Rossi Sugiyanto** (`@ipan140`), dibangun dengan **Astro**, **Vue 3**, **TypeScript**, dan **Tailwind CSS v4**.
 
-**[Live demo](https://grimorio-astro.pages.dev)** · built with [Astro](https://astro.build), [Vue](https://vuejs.org) and [Tailwind CSS](https://tailwindcss.com).
+## Fitur Utama
 
-> Grimorio ships with example posts and copy so you can see every feature working. Replace them with your own — see [Make it yours](#make-it-yours).
+- **Projects (`/` & `/projects/`)** — Menampilkan daftar proyek gabungan (Fullstack FE + BE, Backend, Frontend, IoT & AI, dll.) dengan filter kategori, pencarian langsung, dan slot gambar thumbnail.
+- **Repositories (`/repos/`)** — Menampilkan repositori publik GitHub `@ipan140` secara otomatis dari GitHub API dalam grid ringkas dengan pencarian, statistik bintang, dan bahasa pemrograman. Dilengkapi cache in-memory 10 menit dan fallback ke data proyek lokal saat terkena rate limit.
+- **Dual Language (`ID` / `EN`)** — Mendukung Bahasa Indonesia dan Bahasa Inggris lewat tombol ganti bahasa di header.
+- **Dark / Light Mode** — Dukungan tema terang dan gelap.
+- **Sidebar Terintegrasi** — Statistik proyek, kategori, tech tags, daftar **Recent Repos**, dan ringkasan **Languages**.
 
-## Features
+## Struktur Penting
 
-- **Bilingual.** English at `/`, Spanish at `/es/`, with a language switch that keeps you on the same page. Change the default or add/drop a language from one config file.
-- **Writing-first.** Markdown posts with categories, tags, a monthly archive, and pagination. Pair a post across languages by giving both files the same name.
-- **Search.** Client-side full-text search over every post, opened with `Ctrl` / `⌘ + K`.
-- **Light and dark.** Theme toggle that respects the system preference and `prefers-reduced-motion`, with no flash on load.
-- **Generated images.** Each post gets a 1200×630 social card and a wide hero banner rendered from its title and category at build time — no design work per post. Drop an image in `src/assets/banners/` to override the banner for a specific post.
-- **SEO without the busywork.** Per-page canonical URLs, `hreflang`, Open Graph and Twitter tags, JSON-LD structured data, a `sitemap.xml` with real `lastmod` dates, per-language RSS, `robots.txt`, and an `llms.txt` summary for AI crawlers.
-- **Fast by default.** Static output, inlined critical CSS, hover prefetching, and self-hosted fonts. A clean build scores 100 across the board in Lighthouse.
-- **Tested.** A Playwright suite covers navigation, search, theming, i18n, and metadata on both desktop and mobile viewports.
-
-## Tech stack
-
-Astro 7 · Vue 3 (islands only) · Tailwind CSS 4 · TypeScript · Satori + Sharp for image generation · Playwright for tests.
-
-## Quick start
-
-You need **Node.js 24** (22.12 minimum) and **pnpm 10.33**.
-
-```sh
-pnpm install --frozen-lockfile
-pnpm dev
-```
-
-Open <http://localhost:4321>.
-
-| Command         | What it does                                    |
-| --------------- | ----------------------------------------------- |
-| `pnpm dev`      | Start the dev server                            |
-| `pnpm build`    | Type-check, then build to `dist/`               |
-| `pnpm preview`  | Serve the production build locally              |
-| `pnpm check`    | Type-check Astro, Vue, and TypeScript           |
-| `pnpm test`     | Build and run the browser tests                 |
-| `pnpm format`   | Format the codebase with Prettier               |
-
-## Project structure
-
-```
+```text
 src/
-├─ assets/            Avatar (and optional per-post banner overrides)
-├─ components/        Vue islands + Astro layout pieces
-├─ content/posts/     Your posts, as es/ and en/ Markdown
-├─ data/              Category and projects data
-├─ i18n/              UI strings (es.json, en.json) + language config
-├─ layouts/           Base and blog layouts
-├─ lib/               Image generation, post helpers
-├─ pages/             Routes, feeds, sitemap, OG/banner endpoints
-└─ styles/global.css  Theme colors and base styles
-public/               Favicons, fonts, static SVGs
+├── components/
+│   ├── home/
+│   │   ├── LeftSidebar.astro     # Statistik, kategori & tags proyek
+│   │   ├── PersonalCard.vue      # Kartu profil
+│   │   └── RightSidebar.astro    # Recent Repos & Languages dari GitHub
+│   └── projects/
+│       ├── ProjectFeed.vue       # Feed horizontal proyek + filter & search
+│       └── RepoGrid.vue          # Grid repositori GitHub + search
+├── data/
+│   └── projects.ts               # Daftar proyek gabungan (edit di sini)
+├── i18n/
+│   ├── en.json                   # Teks Bahasa Inggris
+│   └── es.json                   # Teks Bahasa Indonesia (rute /es/)
+├── lib/
+│   └── github.ts                 # Fetcher GitHub API + cache 10 menit
+├── pages/[...lang]/
+│   ├── index.astro               # Halaman utama (Projects)
+│   ├── projects.astro            # Halaman Projects
+│   └── repos.astro               # Halaman Repositories
+└── site.config.json              # Nama situs, navigasi & tautan sosial
 ```
 
-## Make it yours
+## Menambahkan Gambar Proyek
 
-Everything you'll normally touch lives in a handful of files:
+1. Simpan gambar screenshot di folder `public/images/projects/`, misalnya:
+   `public/images/projects/clipper-studio.png`
+2. Tambahkan properti `image` pada proyek terkait di `src/data/projects.ts`:
 
-| What                        | Where                                                    |
-| --------------------------- | -------------------------------------------------------- |
-| Site name, author, nav, links | `src/site.config.json`                                 |
-| All interface text          | `src/i18n/es.json`, `src/i18n/en.json`                   |
-| Avatar                      | `src/assets/avatar.jpg` (optimized WebP is generated)    |
-| Theme colors                | `src/styles/global.css` (`:root` and `:root.dark`)       |
-| Posts                       | `src/content/posts/es/`, `src/content/posts/en/`         |
-| Projects page               | `src/data/projects.ts`                                   |
-| Production domain           | `SITE_URL` in `.env` (see `.env.example`)                |
-
-After cloning, delete the example posts in `src/content/posts/` and the favicons in `public/` you want to replace, then set your domain so the canonical URLs, feeds, sitemap, and social images point at the right place.
-
-### Writing a post
-
-Create `src/content/posts/<lang>/<slug>.md`. Use the **same slug** in `es/` and `en/` so the language switch links the two versions.
-
-```yaml
----
-title: "My post"
-description: "One or two sentences. Used for SEO and the social card."
-date: 2026-09-20
-lang: en # must match the folder
-category: notes # guides | notes | stories
-tags: ["Guides", "Astro"]
-featured: false # featured posts are highlighted on the home page
-draft: false # drafts are excluded from the build
-updated: 2026-10-01 # optional: last-reviewed date, used in the sitemap
----
+```ts
+{
+  name: "Clipper Studio — AI Video Repurposing & Clipping Engine",
+  image: "/images/projects/clipper-studio.png",
+  // ...
+}
 ```
 
-The body is standard Markdown: headings, tables, fenced code (with a copy button and syntax highlighting), blockquotes, and images all work. For diagrams, drop an SVG in `public/` and reference it with a `<figure class="diagram">`.
+Jika proyek belum memiliki `image`, kartu otomatis menampilkan ikon fallback yang rapi.
 
-### Renaming categories
+## Konfigurasi `GITHUB_TOKEN`
 
-The three example categories are `guides`, `notes`, and `stories`. To change them, edit the list in `src/data/post-options.ts`, the enum in `src/content.config.ts`, and the `category.*` labels in both `src/i18n/*.json`.
+Agar tidak terkena batas rate limit API publik GitHub (60 request/jam), buat Personal Access Token di GitHub (**Settings → Developer settings → Personal access tokens** dengan scope `read:user`), lalu simpan di file `.env` (file `.env` sudah masuk `.gitignore`):
 
-### Changing languages
+```env
+GITHUB_TOKEN=ghp_token_kamu_di_sini
+```
 
-Languages are declared in `src/i18n/index.ts` (`languages` and `defaultLanguage`). To run the site in a single language, keep one entry; to swap the default, change `defaultLanguage`. Keep the sitemap locales in `astro.config.mjs` in sync.
+Untuk deployment di **Vercel**, tambahkan variabel `GITHUB_TOKEN` melalui **Settings → Environment Variables**.
 
-## Deployment
+## Menjalankan Secara Lokal
 
-The site is fully static — any host that serves a folder works (Cloudflare Pages, Netlify, Vercel, GitHub Pages, a plain bucket). Set `SITE_URL` to your production origin before building so metadata is correct.
+```bash
+# Install dependencies
+npm install
 
-### Cloudflare Pages
+# Jalankan development server
+npm run dev
 
-1. Push the repo to GitHub.
-2. In Cloudflare: **Workers & Pages → Create → Pages → Connect to Git** and pick the repo.
-3. Build settings:
+# Cek tipe TypeScript & Astro
+npm run check
 
-   | Field                  | Value        |
-   | ---------------------- | ------------ |
-   | Framework preset       | Astro        |
-   | Build command          | `pnpm build` |
-   | Build output directory | `dist`       |
+# Build production
+npm run build
+```
 
-4. Add `SITE_URL=https://yourdomain.com` under **Settings → Environment variables**, then add your domain under **Custom domains**.
+> Catatan: di Windows PowerShell jika `npm.ps1` diblokir oleh Execution Policy, gunakan `npm.cmd run dev`.
 
-Cloudflare reads the Node version from `.node-version` and pnpm from `package.json`. Every push to `main` ships a new version.
+## Tautan
 
-## Credits
+- **GitHub:** https://github.com/ipan140
+- **CV & Portfolio (Vue):** https://portofolio-ivano.vercel.app/
 
-Grimorio is based on [Kanade-Astro](https://github.com/sudoriaa/Kanade-Astro) by sudoriaa, reworked and extended (design, i18n defaults, content, and features).
+## Lisensi
 
-IBM Plex Sans and IBM Plex Mono are used under the SIL Open Font License; the license texts live in `public/fonts/licenses/`.
-
-The example post images are photos from [Unsplash](https://unsplash.com) (via Lorem Picsum), free to use under the Unsplash License. Replace them with your own in `public/covers/`.
-
-## License
-
-[MIT](./LICENSE).
+MIT
