@@ -1,3 +1,10 @@
+import gofarmImg from "../assets/Gofarm.png";
+import linkkerjakuImg from "../assets/Linkkerjaku.png";
+import pythonLogoImg from "../assets/python logo.png";
+import renpyImg from "../assets/renpy.png";
+import rfcImg from "../assets/RFC.png";
+import tbnImg from "../assets/TBN.png";
+
 export interface Project {
   name: string;
   description: string;
@@ -30,6 +37,33 @@ export function getProjectSlug(name: string): string {
  */
 export function getProjects(): Project[] {
   return [
+    {
+      name: "UHS Urban Service",
+      type: "Fullstack (FE + BE)",
+      icon: "icon-[lucide--building-2]",
+      description:
+        "Platform layanan perkotaan (UHS Urban Service) dengan antarmuka web modern berbasis Vue.js dan Tailwind CSS, backend REST API menggunakan C# .NET, database PostgreSQL, serta dokumentasi API interaktif dengan Swagger.",
+      tech: ["Tailwind CSS", "Vue.js", "C#", ".NET", "PostgreSQL", "Swagger"],
+      status: "Fullstack (FE + BE)",
+    },
+    {
+      name: "MPM Nest",
+      type: "Fullstack (FE + BE)",
+      icon: "icon-[lucide--layers]",
+      description:
+        "Sistem manajemen terintegrasi MPM Nest dengan frontend responsif Vue.js & Tailwind CSS, backend enterprise C# .NET, basis data PostgreSQL, dan dokumentasi endpoint Swagger.",
+      tech: ["Tailwind CSS", "Vue.js", "C#", ".NET", "PostgreSQL", "Swagger"],
+      status: "Fullstack (FE + BE)",
+    },
+    {
+      name: "MPM LMS",
+      type: "Fullstack (FE + BE)",
+      icon: "icon-[lucide--graduation-cap]",
+      description:
+        "Learning Management System (LMS) untuk MPM yang dibangun dengan Vue.js dan Tailwind CSS di sisi frontend, backend C# .NET yang terstruktur, database PostgreSQL, serta integrasi Swagger API docs.",
+      tech: ["Tailwind CSS", "Vue.js", "C#", ".NET", "PostgreSQL", "Swagger"],
+      status: "Fullstack (FE + BE)",
+    },
     {
       name: "Clipper Studio — AI Video Repurposing & Clipping Engine",
       type: "Fullstack (FE + BE)",
@@ -180,6 +214,7 @@ export function getProjects(): Project[] {
       type: "Fullstack (FE + BE)",
       url: "https://github.com/ipan140/FE-jobseeker",
       icon: "icon-[lucide--briefcase]",
+      image: linkkerjakuImg.src,
       description:
         "Portal karir dan pencarian kerja terintegrasi. Menghubungkan pelamar kerja dengan rekruter via filter karir, resume submission, frontend TypeScript, dan backend Laravel Blade.",
       tech: ["TypeScript", "FastAPI", "Laravel", "Blade", "Job Portal"],
@@ -300,6 +335,7 @@ export function getProjects(): Project[] {
       type: "Innovation",
       url: "https://github.com/ipan140/TBN-Hackaton",
       icon: "icon-[lucide--zap]",
+      image: tbnImg.src,
       description:
         "Proyek inovasi kompetitif yang dirancang dan diimplementasikan dalam batas waktu hackathon guna memecahkan tantangan industri digital.",
       tech: ["Laravel", "Blade", "UI/UX", "Hackathon"],
@@ -310,6 +346,7 @@ export function getProjects(): Project[] {
       type: "Game Dev",
       url: "https://github.com/ipan140/visual-comic-renpy",
       icon: "icon-[lucide--gamepad-2]",
+      image: renpyImg.src,
       description:
         "Visual novel dan komik interaktif bercabang dengan alur narasi dinamis berbasis mesin Ren'Py dan scripting Python.",
       tech: ["Ren'Py", "Python", "Game Engine", "Interactive Story"],
@@ -320,6 +357,7 @@ export function getProjects(): Project[] {
       type: "Mobile & UI/UX",
       url: "https://github.com/ipan140/Go-farm-mobile",
       icon: "icon-[lucide--smartphone]",
+      image: gofarmImg.src,
       description:
         "Solusi mobile agrikultur modern untuk menghubungkan petani lokal langsung ke konsumen. Mencakup riset UI/UX dan implementasi React Native.",
       tech: ["JavaScript", "React Native", "Figma", "UI/UX"],
@@ -330,6 +368,7 @@ export function getProjects(): Project[] {
       type: "IoT & Web",
       url: "https://github.com/ipan140/RFC-CODE",
       icon: "icon-[lucide--wifi]",
+      image: rfcImg.src,
       description:
         "Sistem monitoring website dan telemetri IoT untuk Smart Urban Farming RFC Telkom University guna memantau nutrisi dan suhu secara real-time.",
       tech: ["PHP", "IoT Integration", "MySQL", "Hardware Telemetry"],
@@ -350,6 +389,7 @@ export function getProjects(): Project[] {
       type: "Desktop App",
       url: "https://github.com/ipan140/aplikasi-weather-dan-sebagainya",
       icon: "icon-[lucide--cloud]",
+      image: pythonLogoImg.src,
       description:
         "Rangkaian aplikasi utilitas harian berbasis Python yang menyajikan prakiraan cuaca real-time dan kalkulator kegiatan terintegrasi.",
       tech: ["Python", "Weather API", "Tkinter", "Desktop App"],
@@ -360,6 +400,7 @@ export function getProjects(): Project[] {
       type: "Game Dev & Logic",
       url: "https://github.com/ipan140/Game-sederhana-python",
       icon: "icon-[lucide--play]",
+      image: pythonLogoImg.src,
       description:
         "Koleksi minigame interaktif dan simulasi logika arcade berbasis bahasa Python dengan struktur event-driven dan loop permainan.",
       tech: ["Python", "Game Loop", "Algorithm", "Arcade"],
