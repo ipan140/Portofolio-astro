@@ -308,7 +308,26 @@ const filteredRepos = computed(() => {
 
 @media (max-width: 600px) {
   .repo-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .repo-card {
+    padding: 12px;
+  }
+
+  .repo-card-name {
+    font-size: 12px;
+  }
+
+  .repo-card-desc {
+    font-size: 11px;
+    margin-bottom: 10px;
+  }
+
+  .repo-card-bottom {
+    font-size: 10.5px;
+    gap: 4px;
   }
 
   .repo-search {

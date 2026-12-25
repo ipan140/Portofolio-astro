@@ -252,8 +252,28 @@ nav a.active {
   .nav-header {
     height: 56px;
   }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .brand {
+    min-width: 0;
+    flex: 1;
+    font-size: 16px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
   .nav-actions {
+    flex-shrink: 0;
     gap: 2px;
+  }
+  .icon-button,
+  .search-trigger {
+    width: 34px;
+    height: 34px;
   }
   .menu-toggle {
     display: grid;

@@ -143,6 +143,10 @@ button:disabled {
   padding-top: 28px;
   padding-bottom: 56px;
 }
+.page-content {
+  min-width: 0;
+  max-width: 100%;
+}
 .left-sidebar,
 .right-sidebar {
   display: flex;
@@ -484,6 +488,8 @@ a.chip:hover {
   }
   .page-content {
     width: 100%;
+    min-width: 0;
+    max-width: 100%;
   }
   .page-card {
     padding: 22px 18px;
