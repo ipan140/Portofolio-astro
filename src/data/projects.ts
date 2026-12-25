@@ -496,15 +496,6 @@ export function getProjects(): Project[] {
       status: "Frontend",
     },
     {
-      name: "Sistem Informasi PPDB Online",
-      type: "Fullstack (FE + BE)",
-      icon: "icon-[lucide--graduation-cap]",
-      description:
-        "Penerimaan Peserta Didik Baru (PPDB) online dengan modul pendaftaran calon siswa, verifikasi berkas digital, dan kalkulasi ranking otomatis.",
-      tech: ["Vue.js", "TypeScript", "REST API", "MySQL", "Private Repo"],
-      status: "Private Repo",
-    },
-    {
       name: "Career — Jobseeker Platform",
       type: "Fullstack (FE + BE)",
       url: "https://github.com/ipan140/FE-jobseeker",
