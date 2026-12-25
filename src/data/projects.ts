@@ -1,19 +1,31 @@
+import antrianPoliklinikImg from "../assets/Antrianpoliklinik.jpeg";
 import artcraftImg from "../assets/Artcraftskill.jpeg";
 import bannerErpImg from "../assets/Banner-FE.png";
+import blogJurnalImg from "../assets/Blogjurnal.jpeg";
 import bootstrapImg from "../assets/Bootraps.jpeg";
 import bunImg from "../assets/Bun.png";
+import careerImg from "../assets/Career.jpeg";
+import chtBotPythonImg from "../assets/Cht bot pyton.png";
+import ecommerceImg from "../assets/Ecomers.jpeg";
 import elysiaImg from "../assets/Elisia.png";
 import gofarmImg from "../assets/Gofarm.png";
 import golangImg from "../assets/Golang.png";
+import kelolaKeuanganImg from "../assets/Kelolakeuangan.jpeg";
+import laravelImg from "../assets/laravel.png";
+import layananRtImg from "../assets/layananRT.jpeg";
 import learningBahasaImg from "../assets/Learningbahasa.jpeg";
 import linkkerjakuImg from "../assets/Linkkerjaku.png";
+import mobileChtBotImg from "../assets/Mobile cht bot.png";
 import netImg from "../assets/net.jpg";
+import pastijadiImg from "../assets/Pastijadi.png";
+import peminjamanBukuImg from "../assets/Peminjamanbuku.jpeg";
 import posImg from "../assets/POS.jpeg";
 import pythonLogoImg from "../assets/python logo.png";
 import renpyImg from "../assets/renpy.png";
 import rfcImg from "../assets/RFC.png";
 import rustImg from "../assets/Rust.png";
 import sakaiLaravelImg from "../assets/Sakai laravel.jpeg";
+import shortlinkImg from "../assets/Shortlink.jpeg";
 import tbnImg from "../assets/TBN.png";
 import topupImg from "../assets/topup.png";
 import uhsImg from "../assets/UHS.jpeg";
@@ -183,7 +195,7 @@ export function getProjects(): Project[] {
       type: "Fullstack (FE + BE)",
       url: "https://github.com/ipan140/FE-LinkShortener",
       icon: "icon-[lucide--link]",
-      image: golangImg.src,
+      image: shortlinkImg.src,
       description:
         "Platform URL shortener berkecepatan tinggi dengan smart routing, telemetri analitik real-time, frontend Astro 6 & Tailwind v4, serta backend Go 1.24, PostgreSQL, dan Redis.",
       tech: ["Astro", "Go (Golang)", "PostgreSQL", "Redis", "Tailwind v4"],
@@ -283,6 +295,7 @@ export function getProjects(): Project[] {
       type: "Web Application",
       url: "https://github.com/ipan140/Aplikasi-Kas",
       icon: "icon-[lucide--wallet]",
+      image: kelolaKeuanganImg.src,
       description:
         "Aplikasi pembukuan kas pemasukan dan pengeluaran keuangan usaha dengan laporan neraca otomatis, grafik arus kas, dan manajemen transaksi.",
       tech: ["PHP", "MySQL", "Cashflow", "Finance"],
@@ -315,6 +328,7 @@ export function getProjects(): Project[] {
       type: "Web Application",
       url: "https://github.com/ipan140/ujian-sekolah",
       icon: "icon-[lucide--check-square]",
+      image: laravelImg.src,
       description:
         "Platform Computer-Based Testing (CBT) untuk pelaksanaan ujian sekolah secara real-time, manajemen bank soal, dan kalkulasi nilai otomatis.",
       tech: ["PHP", "MySQL", "Bootstrap", "CBT Engine"],
@@ -336,6 +350,7 @@ export function getProjects(): Project[] {
       type: "Web Application",
       url: "https://github.com/ipan140/Peminjaman-buku",
       icon: "icon-[lucide--bookmark]",
+      image: peminjamanBukuImg.src,
       description:
         "Sistem otomasi perpustakaan untuk katalogisasi buku, pencatatan sirkulasi peminjaman/pengembalian, dan denda keterlambatan.",
       tech: ["PHP", "MySQL", "CRUD", "Reporting"],
@@ -346,6 +361,7 @@ export function getProjects(): Project[] {
       type: "Web Application",
       url: "https://github.com/ipan140/Antrian_poliklinik",
       icon: "icon-[lucide--users]",
+      image: antrianPoliklinikImg.src,
       description:
         "Aplikasi antrean faskes poliklinik terstruktur dengan sistem kuota per dokter, pemanggilan nomor tiket, dan status pelayanan real-time.",
       tech: ["Laravel", "Blade", "MySQL", "Queue System"],
@@ -356,6 +372,7 @@ export function getProjects(): Project[] {
       type: "Website",
       url: "https://github.com/ipan140/Company-profil-pastijadi",
       icon: "icon-[lucide--globe]",
+      image: pastijadiImg.src,
       description:
         "Website company profile resmi korporat yang menampilkan portofolio layanan, keunggulan solusi, dan form kontak konsultasi klien.",
       tech: ["Laravel", "Blade", "Tailwind CSS", "SEO"],
@@ -488,9 +505,61 @@ export function getProjects(): Project[] {
       status: "Private Repo",
     },
     {
+      name: "Career — Jobseeker Platform",
+      type: "Fullstack (FE + BE)",
+      url: "https://github.com/ipan140/FE-jobseeker",
+      icon: "icon-[lucide--briefcase]",
+      image: careerImg.src,
+      description:
+        "Website pencarian kerja dan portal karir mandiri (Career / Jobseeker) yang memudahkan pelamar menemukan lowongan, mengelola profil, serta melamar pekerjaan secara online.",
+      tech: ["TypeScript", "FastAPI", "PostgreSQL", "REST API"],
+      status: "Fullstack (FE + BE)",
+    },
+    {
+      name: "Blog Jurnal & Publikasi Platform",
+      type: "Fullstack (FE + BE)",
+      icon: "icon-[lucide--book-open]",
+      image: blogJurnalImg.src,
+      description:
+        "Platform manajemen publikasi artikel dan jurnal teknis dengan antarmuka baca interaktif Vue.js serta backend content service TypeScript.",
+      tech: ["Vue.js", "TypeScript", "Markdown", "REST API"],
+      status: "Private Repo",
+    },
+    {
+      name: "E-Commerce Platform & Store",
+      type: "Fullstack (FE + BE)",
+      icon: "icon-[lucide--shopping-cart]",
+      image: ecommerceImg.src,
+      description:
+        "Sistem e-commerce toko online dengan frontend responsif Vue.js dan backend microservices berbasis Go untuk pemrosesan order dan katalog cepat.",
+      tech: ["Vue.js", "Go (Golang)", "Redis", "REST API"],
+      status: "Private Repo",
+    },
+    {
+      name: "Gemini AI Chatbot (Python)",
+      type: "AI & Web",
+      icon: "icon-[lucide--bot]",
+      image: chtBotPythonImg.src,
+      description:
+        "Asisten percakapan cerdas berbasis web bertenaga Google Gemini AI dan Python untuk tanya jawab interaktif dan analisis teks.",
+      tech: ["Python", "Google Gemini API", "AI Agent"],
+      status: "Private Repo",
+    },
+    {
+      name: "Gemini AI Chatbot Mobile",
+      type: "AI & Mobile",
+      icon: "icon-[lucide--smartphone]",
+      image: mobileChtBotImg.src,
+      description:
+        "Aplikasi mobile asisten percakapan AI terintegrasi dengan Google Gemini API untuk pengalaman chat cepat di perangkat mobile.",
+      tech: ["Mobile", "Google Gemini API", "AI Agent"],
+      status: "Private Repo",
+    },
+    {
       name: "Sistem Pengajuan Surat RT/RW",
       type: "Fullstack (FE + BE)",
       icon: "icon-[lucide--building-2]",
+      image: layananRtImg.src,
       description:
         "Platform administrasi mandiri warga RT/RW terpadu. Menggabungkan frontend Astro modern yang cepat dan backend REST API TypeScript yang scalable.",
       tech: ["Astro", "TypeScript", "Tailwind CSS", "REST API", "Private Repo"],
