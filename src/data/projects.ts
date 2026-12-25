@@ -1,9 +1,22 @@
+import artcraftImg from "../assets/Artcraftskill.jpeg";
+import bannerErpImg from "../assets/Banner-FE.png";
+import bootstrapImg from "../assets/Bootraps.jpeg";
+import bunImg from "../assets/Bun.png";
+import elysiaImg from "../assets/Elisia.png";
 import gofarmImg from "../assets/Gofarm.png";
+import golangImg from "../assets/Golang.png";
+import learningBahasaImg from "../assets/Learningbahasa.jpeg";
 import linkkerjakuImg from "../assets/Linkkerjaku.png";
+import netImg from "../assets/net.jpg";
+import posImg from "../assets/POS.jpeg";
 import pythonLogoImg from "../assets/python logo.png";
 import renpyImg from "../assets/renpy.png";
 import rfcImg from "../assets/RFC.png";
+import rustImg from "../assets/Rust.png";
+import sakaiLaravelImg from "../assets/Sakai laravel.jpeg";
 import tbnImg from "../assets/TBN.png";
+import topupImg from "../assets/topup.png";
+import uhsImg from "../assets/UHS.jpeg";
 
 export interface Project {
   name: string;
@@ -41,6 +54,7 @@ export function getProjects(): Project[] {
       name: "UHS Urban Service",
       type: "Fullstack (FE + BE)",
       icon: "icon-[lucide--building-2]",
+      image: uhsImg.src,
       description:
         "Platform layanan perkotaan (UHS Urban Service) dengan antarmuka web modern berbasis Vue.js dan Tailwind CSS, backend REST API menggunakan C# .NET, database PostgreSQL, serta dokumentasi API interaktif dengan Swagger.",
       tech: ["Tailwind CSS", "Vue.js", "C#", ".NET", "PostgreSQL", "Swagger"],
@@ -69,6 +83,7 @@ export function getProjects(): Project[] {
       type: "Fullstack (FE + BE)",
       url: "https://github.com/ipan140/Fe-Vidio-cliper",
       icon: "icon-[lucide--video]",
+      image: golangImg.src,
       description:
         "Platform AI Video Repurposing yang mengubah video panjang menjadi klip vertikal (9:16, 4:5, 1:1) dengan multi-provider AI, FFmpeg, frontend TypeScript, dan backend Go (Echo, PostgreSQL, Redis, RabbitMQ).",
       tech: [
@@ -87,6 +102,7 @@ export function getProjects(): Project[] {
       type: "Backend & Automation",
       url: "https://github.com/ipan140/Scraping-rust",
       icon: "icon-[lucide--zap]",
+      image: rustImg.src,
       description:
         "Web scraper modular berbasis Rust dan WebDriver (thirtyfour) dengan konfigurasi YAML, isolasi error per kategori, screenshot otomatis, Docker, serta ekspor JSON, JSONL, dan CSV.",
       tech: ["Rust", "WebDriver", "thirtyfour", "YAML", "Docker", "CLI"],
@@ -97,6 +113,7 @@ export function getProjects(): Project[] {
       type: "Fullstack (FE + BE)",
       url: "https://github.com/ipan140/Fe-Browser-Tester",
       icon: "icon-[lucide--globe]",
+      image: rustImg.src,
       description:
         "Platform Automated Browser & API Testing (Testron Studio) dengan frontend Astro + Tailwind CSS serta backend Rust + Axum, SQLx (PostgreSQL), Redis, dan thirtyfour (W3C WebDriver).",
       tech: [
@@ -115,6 +132,7 @@ export function getProjects(): Project[] {
       type: "Backend",
       url: "https://github.com/ipan140/media-server",
       icon: "icon-[lucide--cloud-upload]",
+      image: rustImg.src,
       description:
         "Personal cloud storage & media management backend berbasis Rust (Axum), PostgreSQL (SQLx), WebSocket, OpenAPI, chunked upload, PDF merge/split, dan integrasi Midtrans.",
       tech: ["Rust", "Axum", "PostgreSQL", "SQLx", "WebSocket", "Midtrans"],
@@ -125,6 +143,7 @@ export function getProjects(): Project[] {
       type: "Backend",
       url: "https://github.com/ipan140/BE-omnichannel-sync",
       icon: "icon-[lucide--refresh-cw]",
+      image: elysiaImg.src,
       description:
         "Backend API sinkronisasi stok, harga, dan pesanan multi-marketplace (Shopee, TikTok Shop, Lazada) menggunakan Bun, Elysia, Prisma 7, PostgreSQL, serta enkripsi AES-256-GCM.",
       tech: [
@@ -142,6 +161,7 @@ export function getProjects(): Project[] {
       type: "Backend",
       url: "https://github.com/ipan140/BE-finance-tracker",
       icon: "icon-[lucide--wallet]",
+      image: bunImg.src,
       description:
         "Backend Modular Monolith Clean Layered (N-Tier) untuk manajemen keuangan, anggaran, portofolio aset, & webhook mutasi menggunakan Bun, Elysia, Prisma, dan PostgreSQL.",
       tech: ["Bun", "Elysia", "TypeScript", "Prisma", "PostgreSQL", "Cron"],
@@ -152,6 +172,7 @@ export function getProjects(): Project[] {
       type: "Developer Tools & AI",
       url: "https://github.com/ipan140/Artcraft-skill",
       icon: "icon-[lucide--box]",
+      image: artcraftImg.src,
       description:
         "Suite perkakas AI skills & CLI developer hub (npx artcraft-skill) berbasis TypeScript dan Node.js untuk otomasi workflow, design scaffolding, dan manajemen skill arsitektural.",
       tech: ["TypeScript", "NPM Package", "CLI Tool", "AI Skills", "Node.js"],
@@ -162,6 +183,7 @@ export function getProjects(): Project[] {
       type: "Fullstack (FE + BE)",
       url: "https://github.com/ipan140/FE-LinkShortener",
       icon: "icon-[lucide--link]",
+      image: golangImg.src,
       description:
         "Platform URL shortener berkecepatan tinggi dengan smart routing, telemetri analitik real-time, frontend Astro 6 & Tailwind v4, serta backend Go 1.24, PostgreSQL, dan Redis.",
       tech: ["Astro", "Go (Golang)", "PostgreSQL", "Redis", "Tailwind v4"],
@@ -172,6 +194,7 @@ export function getProjects(): Project[] {
       type: "IoT & Microservices",
       url: "https://github.com/ipan140/Smart-Parking",
       icon: "icon-[lucide--car]",
+      image: golangImg.src,
       description:
         "Sistem parkir pintar terintegrasi arsitektur monorepo: IoT & Gate Controller Hub berbasis Go (MQTT, Echo, GORM) dipadukan dengan Core AI Brain berbasis FastAPI Python.",
       tech: ["Python", "FastAPI", "Go (Golang)", "MQTT", "IoT", "Echo GORM"],
@@ -182,6 +205,7 @@ export function getProjects(): Project[] {
       type: "Fullstack (FE + BE)",
       url: "https://github.com/ipan140/Learning-bahasa",
       icon: "icon-[lucide--languages]",
+      image: learningBahasaImg.src,
       description:
         "Platform edukasi interaktif untuk mempelajari aksara asing dunia (Jepang, Korea, Arab, dll) dengan audio engine, frontend Astro responsif, dan backend Go Echo v4 Clean 5-Tier.",
       tech: [
@@ -198,6 +222,7 @@ export function getProjects(): Project[] {
       type: "Enterprise Backend",
       url: "https://github.com/ipan140/Bank-Sampah",
       icon: "icon-[lucide--recycle]",
+      image: golangImg.src,
       description:
         "Ekosistem pengelolaan bank sampah modern berbasis Modular Monolith Architecture dalam Go. Terkompilasi mandiri menjadi single deployable binary dengan performa tinggi.",
       tech: [
@@ -225,6 +250,7 @@ export function getProjects(): Project[] {
       type: "Fullstack (FE + BE)",
       url: "https://github.com/ipan140/Frontend-ERP",
       icon: "icon-[lucide--server]",
+      image: bannerErpImg.src,
       description:
         "Sistem ERP terpadu untuk otomasi bisnis, inventaris stok, dan manajemen operasional dengan frontend Vue.js interaktif dan backend microservice Go & PHP.",
       tech: ["Vue.js", "Go (Golang)", "PHP", "PostgreSQL", "MySQL"],
@@ -235,6 +261,7 @@ export function getProjects(): Project[] {
       type: "Fullstack (FE + BE)",
       url: "https://github.com/ipan140/dashboard-POS",
       icon: "icon-[lucide--shopping-bag]",
+      image: posImg.src,
       description:
         "Sistem kasir dan dashboard manajemen transaksi penjualan POS secara real-time dengan frontend responsif Vue.js dan backend cepat berbasis Go.",
       tech: ["Vue.js", "Go (Golang)", "REST API", "POS Engine"],
@@ -245,6 +272,7 @@ export function getProjects(): Project[] {
       type: "Fullstack (FE + BE)",
       url: "https://github.com/ipan140/Sakai-laravel",
       icon: "icon-[lucide--layout-dashboard]",
+      image: sakaiLaravelImg.src,
       description:
         "Template dashboard administrasi komprehensif mengintegrasikan PrimeVue Sakai dengan backend Laravel RESTful authentication dan CRUD.",
       tech: ["Vue.js", "Laravel", "PrimeVue", "Admin Panel"],
@@ -265,6 +293,7 @@ export function getProjects(): Project[] {
       type: "Fullstack (FE + BE)",
       url: "https://github.com/ipan140/Top-up-game",
       icon: "icon-[lucide--ticket]",
+      image: topupImg.src,
       description:
         "Platform penjualan voucher game dengan backend Laravel Blade dan integrasi .NET Core untuk pemrosesan transaksi otomatis.",
       tech: ["Laravel", "Blade", "C#", ".NET Core", "Payment API"],
@@ -275,6 +304,7 @@ export function getProjects(): Project[] {
       type: "Backend API",
       url: "https://github.com/ipan140/test-api-net",
       icon: "icon-[lucide--database]",
+      image: netImg.src,
       description:
         "Arsitektur backend Web API enterprise menggunakan C# dan ASP.NET Core dengan Entity Framework, controller endpoint terstandar, dan DTO mapping.",
       tech: ["C#", ".NET Core", "ASP.NET", "Web API", "REST API"],
@@ -295,6 +325,7 @@ export function getProjects(): Project[] {
       type: "Backend API",
       url: "https://github.com/ipan140/belajar-go-backend",
       icon: "icon-[lucide--code-2]",
+      image: golangImg.src,
       description:
         "Eksplorasi implementasi clean architecture, middleware security, otentikasi JWT, dan database ORM pada bahasa pemrograman Go (Golang).",
       tech: ["Go (Golang)", "REST API", "JWT", "GORM", "Clean Code"],
@@ -421,6 +452,7 @@ export function getProjects(): Project[] {
       type: "Frontend",
       url: "https://github.com/ipan140/bootstrap-clone",
       icon: "icon-[lucide--palette]",
+      image: bootstrapImg.src,
       description:
         "Eksplorasi rancang bangun sistem grid responsif, flexbox utility classes, dan komponen UI modern menyerupai standar Bootstrap.",
       tech: ["HTML5", "CSS3", "Grid System", "Responsive UI"],
