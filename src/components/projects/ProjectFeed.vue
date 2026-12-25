@@ -73,15 +73,15 @@ const filteredProjects = computed(() => {
       <span class="eyebrow">Portfolio · @{{ username }}</span>
       <h2>{{ heading }}</h2>
       <p class="feed-subtitle">
-        {{ projects.length }} curated projects. {{ description }}
+        {{ projects.length }} proyek pilihan. {{ description }}
       </p>
       <div class="search-box">
         <span class="search-icon icon-[lucide--search]" aria-hidden="true" />
         <input
           v-model="query"
           type="search"
-          placeholder="Filter by name, type, or tech..."
-          aria-label="Filter projects"
+          placeholder="Cari berdasarkan nama, tipe, atau teknologi..."
+          aria-label="Cari proyek"
         />
       </div>
     </section>
@@ -95,7 +95,7 @@ const filteredProjects = computed(() => {
         :class="{ active: activeTab === tab }"
         @click="activeTab = tab"
       >
-        <span>{{ tab === "All" ? "All projects" : tab }}</span>
+        <span>{{ tab === "All" ? "Semua proyek" : tab }}</span>
         <span v-if="tab === 'All'" class="tab-count">{{
           projects.length
         }}</span>
@@ -103,7 +103,7 @@ const filteredProjects = computed(() => {
     </nav>
 
     <div v-if="filteredProjects.length === 0" class="card empty-state">
-      No projects match "{{ query }}".
+      Tidak ada proyek yang cocok dengan "{{ query }}".
     </div>
 
     <div v-else class="feed-scroll">
