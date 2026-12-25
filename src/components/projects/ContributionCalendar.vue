@@ -313,6 +313,9 @@ onMounted(() => {
   display: flex;
   flex-direction: column;
   gap: 16px;
+  max-width: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
 }
 
 .activity-header {
@@ -383,6 +386,8 @@ onMounted(() => {
 .activity-main {
   flex: 1;
   min-width: 0;
+  width: 100%;
+  max-width: 100%;
 }
 
 .activity-subheader {
@@ -405,10 +410,16 @@ onMounted(() => {
   padding: 14px;
   background: color-mix(in srgb, var(--bg, var(--card)) 50%, var(--card));
   overflow: hidden;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 .calendar-scroll {
+  width: 100%;
+  max-width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   padding-bottom: 4px;
 }
 
@@ -467,7 +478,8 @@ onMounted(() => {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 8px 12px;
   margin-top: 10px;
   padding-top: 10px;
   border-top: 1px solid var(--line);
@@ -586,8 +598,23 @@ onMounted(() => {
 }
 
 @media (max-width: 720px) {
+  .activity-card {
+    padding: 16px;
+  }
+
   .activity-body {
     flex-direction: column;
+    align-items: stretch;
+  }
+
+  .activity-main {
+    width: 100%;
+    max-width: 100%;
+    flex: none;
+  }
+
+  .calendar-box {
+    padding: 12px;
   }
 
   .year-list {
@@ -599,6 +626,7 @@ onMounted(() => {
 
   .year-btn {
     width: auto;
+    flex-shrink: 0;
   }
 }
 </style>
