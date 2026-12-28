@@ -156,7 +156,7 @@ const fetchContributions = async () => {
     // Override active year with real-time GitHub GraphQL API when running on Vercel
     try {
       const liveRes = await fetch(
-        `/api/contributions?username=${encodeURIComponent(props.username)}&year=${encodeURIComponent(selectedYear.value)}`,
+        `/api/contributions?username=${encodeURIComponent(props.username)}`,
       );
       if (liveRes.ok) {
         const liveData = await liveRes.json();
