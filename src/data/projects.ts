@@ -115,7 +115,7 @@ export function getProjects(): Project[] {
       type: "Backend & Automation",
       url: "https://github.com/ipan140/Scraping-rust",
       icon: "icon-[lucide--zap]",
-      image: rustImg.src,
+      image: "/images/projects/Scrapper.jpeg",
       description:
         "Web scraper modular berbasis Rust dan WebDriver (thirtyfour) dengan konfigurasi YAML, isolasi error per kategori, screenshot otomatis, Docker, serta ekspor JSON, JSONL, dan CSV.",
       tech: ["Rust", "WebDriver", "thirtyfour", "YAML", "Docker", "CLI"],
@@ -145,7 +145,7 @@ export function getProjects(): Project[] {
       type: "Backend",
       url: "https://github.com/ipan140/media-server",
       icon: "icon-[lucide--cloud-upload]",
-      image: rustImg.src,
+      image: "/images/projects/Mediacloud.jpeg",
       description:
         "Personal cloud storage & media management backend berbasis Rust (Axum), PostgreSQL (SQLx), WebSocket, OpenAPI, chunked upload, PDF merge/split, dan integrasi Midtrans.",
       tech: ["Rust", "Axum", "PostgreSQL", "SQLx", "WebSocket", "Midtrans"],
