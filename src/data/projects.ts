@@ -76,6 +76,7 @@ export function getProjects(): Project[] {
       name: "MPM Nest",
       type: "Fullstack (FE + BE)",
       icon: "icon-[lucide--layers]",
+      image: "/images/projects/MPMnest.jpeg",
       description:
         "Sistem manajemen terintegrasi MPM Nest dengan frontend responsif Vue.js & Tailwind CSS, backend enterprise C# .NET, basis data PostgreSQL, dan dokumentasi endpoint Swagger.",
       tech: ["Tailwind CSS", "Vue.js", "C#", ".NET", "PostgreSQL", "Swagger"],
@@ -95,6 +96,7 @@ export function getProjects(): Project[] {
       type: "Fullstack (FE + BE)",
       url: "https://github.com/ipan140/Fe-Vidio-cliper",
       icon: "icon-[lucide--video]",
+      image: "/images/projects/Cliper.jpeg",
       image: golangImg.src,
       description:
         "Platform AI Video Repurposing yang mengubah video panjang menjadi klip vertikal (9:16, 4:5, 1:1) dengan multi-provider AI, FFmpeg, frontend TypeScript, dan backend Go (Echo, PostgreSQL, Redis, RabbitMQ).",
@@ -125,6 +127,7 @@ export function getProjects(): Project[] {
       type: "Fullstack (FE + BE)",
       url: "https://github.com/ipan140/Fe-Browser-Tester",
       icon: "icon-[lucide--globe]",
+      image: "/images/projects/Testorn.jpeg",
       image: rustImg.src,
       description:
         "Platform Automated Browser & API Testing (Testron Studio) dengan frontend Astro + Tailwind CSS serta backend Rust + Axum, SQLx (PostgreSQL), Redis, dan thirtyfour (W3C WebDriver).",
@@ -490,6 +493,7 @@ export function getProjects(): Project[] {
       type: "Frontend",
       url: "https://github.com/ipan140/Portofolio-vue",
       icon: "icon-[lucide--id-card]",
+      image: "/images/projects/vue.png",
       description:
         "Website portofolio interaktif dan CV digital bertenaga Vue 3, Vite, Tailwind CSS, PrimeVue, dan live GitHub API telemetry.",
       tech: ["Vue 3", "TypeScript", "Tailwind CSS", "Vite", "PrimeVue"],
@@ -542,8 +546,8 @@ export function getProjects(): Project[] {
       icon: "icon-[lucide--smartphone]",
       image: mobileChtBotImg.src,
       description:
-        "Aplikasi mobile asisten percakapan AI terintegrasi dengan Google Gemini API untuk pengalaman chat cepat di perangkat mobile.",
-      tech: ["Mobile", "Google Gemini API", "AI Agent"],
+        "Aplikasi mobile asisten percakapan AI berbasis Flutter dan Dart yang terintegrasi dengan Google Gemini API untuk pengalaman chat cepat di perangkat mobile.",
+      tech: ["Flutter", "Dart", "Mobile", "Google Gemini API", "AI Agent"],
       status: "Private Repo",
     },
     {
