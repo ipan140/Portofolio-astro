@@ -97,7 +97,6 @@ export function getProjects(): Project[] {
       url: "https://github.com/ipan140/Fe-Vidio-cliper",
       icon: "icon-[lucide--video]",
       image: "/images/projects/Cliper.jpeg",
-      image: golangImg.src,
       description:
         "Platform AI Video Repurposing yang mengubah video panjang menjadi klip vertikal (9:16, 4:5, 1:1) dengan multi-provider AI, FFmpeg, frontend TypeScript, dan backend Go (Echo, PostgreSQL, Redis, RabbitMQ).",
       tech: [
@@ -128,7 +127,6 @@ export function getProjects(): Project[] {
       url: "https://github.com/ipan140/Fe-Browser-Tester",
       icon: "icon-[lucide--globe]",
       image: "/images/projects/Testorn.jpeg",
-      image: rustImg.src,
       description:
         "Platform Automated Browser & API Testing (Testron Studio) dengan frontend Astro + Tailwind CSS serta backend Rust + Axum, SQLx (PostgreSQL), Redis, dan thirtyfour (W3C WebDriver).",
       tech: [
