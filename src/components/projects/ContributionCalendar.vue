@@ -152,6 +152,29 @@ const fetchContributions = async () => {
         selectedYear.value = String(Math.max(...years));
       }
     }
+
+    // Override active year with real-time GitHub GraphQL API when running on Vercel
+    try {
+      const liveRes = await fetch(
+        `/api/contributions?username=${encodeURIComponent(props.username)}&year=${encodeURIComponent(selectedYear.value)}`,
+      );
+      if (liveRes.ok) {
+        const liveData = await liveRes.json();
+        if (liveData && !liveData.fallback && Array.isArray(liveData.contributions)) {
+          const pYear = String(liveData.year || selectedYear.value);
+          totals.value = {
+            ...totals.value,
+            [pYear]: liveData.totalContributions,
+          };
+          const otherYears = contributions.value.filter(
+            (d) => !d.date.startsWith(pYear),
+          );
+          contributions.value = [...liveData.contributions, ...otherYears];
+        }
+      }
+    } catch {
+      // Ignore when /api/contributions is unavailable (e.g., local dev server)
+    }
   } catch (err) {
     console.error("Error fetching contributions:", err);
     error.value = true;
