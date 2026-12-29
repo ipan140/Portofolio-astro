@@ -83,15 +83,6 @@ export function getProjects(): Project[] {
       status: "Fullstack (FE + BE)",
     },
     {
-      name: "MPM LMS",
-      type: "Fullstack (FE + BE)",
-      icon: "icon-[lucide--graduation-cap]",
-      description:
-        "Learning Management System (LMS) untuk MPM yang dibangun dengan Vue.js dan Tailwind CSS di sisi frontend, backend C# .NET yang terstruktur, database PostgreSQL, serta integrasi Swagger API docs.",
-      tech: ["Tailwind CSS", "Vue.js", "C#", ".NET", "PostgreSQL", "Swagger"],
-      status: "Fullstack (FE + BE)",
-    },
-    {
       name: "Clipper Studio — AI Video Repurposing & Clipping Engine",
       type: "Fullstack (FE + BE)",
       url: "https://github.com/ipan140/Fe-Vidio-cliper",
@@ -444,6 +435,7 @@ export function getProjects(): Project[] {
       type: "Frontend",
       url: "https://github.com/ipan140/dashboard-test-vue",
       icon: "icon-[lucide--bar-chart-3]",
+      image: "/images/projects/vue.png",
       description:
         "Dashboard analitik interaktif berbasis Vue.js dengan data visualisasi metrik performa, pemantauan status, dan tata letak responsif modern.",
       tech: ["Vue.js", "Vite", "Tailwind CSS", "Chart Analytics"],
@@ -497,6 +489,7 @@ export function getProjects(): Project[] {
       type: "Frontend",
       url: "https://github.com/ipan140/tubes",
       icon: "icon-[lucide--monitor]",
+      image: "/images/projects/vue.png",
       description:
         "Proyek eksplorasi styling CSS murni, responsive layout, typography, dan micro-interaction untuk pengalaman antarmuka web modern.",
       tech: ["CSS3", "HTML5", "Web Design", "Typography"],
