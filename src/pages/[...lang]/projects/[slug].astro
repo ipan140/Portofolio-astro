@@ -72,10 +72,43 @@ const projectsPath = localizePath(lang, "/projects/");
       </div>
 
       <h1>{project.name}</h1>
-      <p class="detail-desc">{project.description}</p>
+
+      <div class="detail-info-grid">
+        <div class="info-item">
+          <span class="info-label">
+            {lang === "es" ? "Kategori" : "Category"}
+          </span>
+          <strong class="info-value">{project.type || "Project"}</strong>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Status</span>
+          <strong class="info-value">{project.status}</strong>
+        </div>
+        <div class="info-item">
+          <span class="info-label">
+            {lang === "es" ? "Akses Repo" : "Repository"}
+          </span>
+          <strong class="info-value">
+            {project.url ? "Public (GitHub)" : "Private Repository"}
+          </strong>
+        </div>
+        <div class="info-item">
+          <span class="info-label">
+            {lang === "es" ? "Teknologi Utama" : "Main Tech"}
+          </span>
+          <strong class="info-value">
+            {project.tech.slice(0, 2).join(", ") || "-"}
+          </strong>
+        </div>
+      </div>
 
       <section class="detail-section">
-        <h2>{lang === "es" ? "Teknologi" : "Tech Stack"}</h2>
+        <h2>{lang === "es" ? "Tentang Proyek" : "Project Overview"}</h2>
+        <p class="detail-desc">{project.description}</p>
+      </section>
+
+      <section class="detail-section">
+        <h2>{lang === "es" ? "Teknologi yang Digunakan" : "Tech Stack"}</h2>
         <ul class="detail-tags">
           {project.tech.map((item) => (
             <li>{item}</li>
@@ -216,6 +249,42 @@ const projectsPath = localizePath(lang, "/projects/");
     font-size: 15px;
     line-height: 1.7;
     color: var(--muted);
+  }
+
+  .detail-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 4px 0;
+  }
+
+  .info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--bg, var(--card));
+  }
+
+  .info-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+  }
+
+  .info-value {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text, inherit);
+  }
+
+  @media (max-width: 520px) {
+    .detail-info-grid {
+      grid-template-columns: 1fr;
+    }
   }
 
   .detail-section h2 {

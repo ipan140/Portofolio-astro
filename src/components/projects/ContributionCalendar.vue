@@ -160,7 +160,11 @@ const fetchContributions = async () => {
       );
       if (liveRes.ok) {
         const liveData = await liveRes.json();
-        if (liveData && !liveData.fallback && Array.isArray(liveData.contributions)) {
+        if (
+          liveData &&
+          !liveData.fallback &&
+          Array.isArray(liveData.contributions)
+        ) {
           const pYear = String(liveData.year || selectedYear.value);
           totals.value = {
             ...totals.value,

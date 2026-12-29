@@ -92,8 +92,8 @@ export function getProjects(): Project[] {
         "Platform AI Video Repurposing yang mengubah video panjang menjadi klip vertikal (9:16, 4:5, 1:1) dengan multi-provider AI, FFmpeg, frontend TypeScript, dan backend Go (Echo, PostgreSQL, Redis, RabbitMQ).",
       tech: [
         "TypeScript",
-        "Go (Golang)",
-        "Echo v4",
+        "Go",
+        "Echo",
         "PostgreSQL",
         "Redis",
         "RabbitMQ",
@@ -109,15 +109,7 @@ export function getProjects(): Project[] {
       image: "/images/projects/Scrapper.jpeg",
       description:
         "Platform web scraper modular fullstack dengan dashboard monitoring UI (FE-scrapper) serta engine backend Rust dan WebDriver (thirtyfour), konfigurasi YAML, isolasi error per kategori, screenshot otomatis, Docker, serta ekspor JSON, JSONL, dan CSV.",
-      tech: [
-        "JavaScript",
-        "Rust",
-        "WebDriver",
-        "thirtyfour",
-        "YAML",
-        "Docker",
-        "Dashboard UI",
-      ],
+      tech: ["JavaScript", "Rust", "WebDriver", "thirtyfour", "YAML", "Docker"],
       status: "Fullstack (FE + BE)",
     },
     {
@@ -166,14 +158,7 @@ export function getProjects(): Project[] {
       image: elysiaImg.src,
       description:
         "Backend API sinkronisasi stok, harga, dan pesanan multi-marketplace (Shopee, TikTok Shop, Lazada) menggunakan Bun, Elysia, Prisma 7, PostgreSQL, serta enkripsi AES-256-GCM.",
-      tech: [
-        "Bun",
-        "Elysia",
-        "TypeScript",
-        "Prisma 7",
-        "PostgreSQL",
-        "OpenAPI",
-      ],
+      tech: ["Bun", "Elysia", "TypeScript", "Prisma", "PostgreSQL"],
       status: "Backend",
     },
     {
@@ -184,7 +169,7 @@ export function getProjects(): Project[] {
       image: bunImg.src,
       description:
         "Backend Modular Monolith Clean Layered (N-Tier) untuk manajemen keuangan, anggaran, portofolio aset, & webhook mutasi menggunakan Bun, Elysia, Prisma, dan PostgreSQL.",
-      tech: ["Bun", "Elysia", "TypeScript", "Prisma", "PostgreSQL", "Cron"],
+      tech: ["Bun", "Elysia", "TypeScript", "Prisma", "PostgreSQL"],
       status: "Backend",
     },
     {
@@ -195,7 +180,7 @@ export function getProjects(): Project[] {
       image: artcraftImg.src,
       description:
         "Suite perkakas AI skills & CLI developer hub (npx artcraft-skill) berbasis TypeScript dan Node.js untuk otomasi workflow, design scaffolding, dan manajemen skill arsitektural.",
-      tech: ["TypeScript", "NPM Package", "CLI Tool", "AI Skills", "Node.js"],
+      tech: ["TypeScript", "Node.js"],
       status: "Developer Tools & AI",
     },
     {
@@ -206,7 +191,7 @@ export function getProjects(): Project[] {
       image: shortlinkImg.src,
       description:
         "Platform URL shortener berkecepatan tinggi dengan smart routing, telemetri analitik real-time, frontend Astro 6 & Tailwind v4, serta backend Go 1.24, PostgreSQL, dan Redis.",
-      tech: ["Astro", "Go (Golang)", "PostgreSQL", "Redis", "Tailwind v4"],
+      tech: ["Astro", "Go", "PostgreSQL", "Redis", "Tailwind CSS"],
       status: "Fullstack (FE + BE)",
     },
     {
@@ -217,7 +202,7 @@ export function getProjects(): Project[] {
       image: golangImg.src,
       description:
         "Sistem parkir pintar terintegrasi arsitektur monorepo: IoT & Gate Controller Hub berbasis Go (MQTT, Echo, GORM) dipadukan dengan Core AI Brain berbasis FastAPI Python.",
-      tech: ["Python", "FastAPI", "Go (Golang)", "MQTT", "IoT", "Echo GORM"],
+      tech: ["Python", "FastAPI", "Go", "MQTT", "IoT", "Echo", "GORM"],
       status: "IoT & Microservices",
     },
     {
@@ -228,13 +213,7 @@ export function getProjects(): Project[] {
       image: learningBahasaImg.src,
       description:
         "Platform edukasi interaktif untuk mempelajari aksara asing dunia (Jepang, Korea, Arab, dll) dengan audio engine, frontend Astro responsif, dan backend Go Echo v4 Clean 5-Tier.",
-      tech: [
-        "Astro",
-        "Go (Golang)",
-        "Echo v4",
-        "Tailwind CSS",
-        "Clean Architecture",
-      ],
+      tech: ["Astro", "Go", "Echo", "Tailwind CSS"],
       status: "Fullstack (FE + BE)",
     },
     {
@@ -245,13 +224,7 @@ export function getProjects(): Project[] {
       image: golangImg.src,
       description:
         "Ekosistem pengelolaan bank sampah modern berbasis Modular Monolith Architecture dalam Go. Terkompilasi mandiri menjadi single deployable binary dengan performa tinggi.",
-      tech: [
-        "Go (Golang)",
-        "Modular Monolith",
-        "Enterprise",
-        "PostgreSQL",
-        "REST API",
-      ],
+      tech: ["Go", "PostgreSQL", "REST API"],
       status: "Enterprise Backend",
     },
     {
@@ -262,7 +235,7 @@ export function getProjects(): Project[] {
       image: linkkerjakuImg.src,
       description:
         "Portal karir dan pencarian kerja terintegrasi. Menghubungkan pelamar kerja dengan rekruter via filter karir, resume submission, frontend TypeScript, dan backend Laravel Blade.",
-      tech: ["TypeScript", "FastAPI", "Laravel", "Blade", "Job Portal"],
+      tech: ["TypeScript", "FastAPI", "Laravel", "Blade"],
       status: "Fullstack (FE + BE)",
     },
     {
@@ -273,7 +246,7 @@ export function getProjects(): Project[] {
       image: bannerErpImg.src,
       description:
         "Sistem ERP terpadu untuk otomasi bisnis, inventaris stok, dan manajemen operasional dengan frontend Vue.js interaktif dan backend microservice Go & PHP.",
-      tech: ["Vue.js", "Go (Golang)", "PHP", "PostgreSQL", "MySQL"],
+      tech: ["Vue.js", "Go", "PHP", "PostgreSQL", "MySQL"],
       status: "Fullstack (FE + BE)",
     },
     {
@@ -284,7 +257,7 @@ export function getProjects(): Project[] {
       image: posImg.src,
       description:
         "Sistem kasir dan dashboard manajemen transaksi penjualan POS secara real-time dengan frontend responsif Vue.js dan backend cepat berbasis Go.",
-      tech: ["Vue.js", "Go (Golang)", "REST API", "POS Engine"],
+      tech: ["Vue.js", "Go", "REST API"],
       status: "Fullstack (FE + BE)",
     },
     {
@@ -295,7 +268,7 @@ export function getProjects(): Project[] {
       image: sakaiLaravelImg.src,
       description:
         "Template dashboard administrasi komprehensif mengintegrasikan PrimeVue Sakai dengan backend Laravel RESTful authentication dan CRUD.",
-      tech: ["Vue.js", "Laravel", "PrimeVue", "Admin Panel"],
+      tech: ["Vue.js", "Laravel", "PrimeVue"],
       status: "Fullstack (FE + BE)",
     },
     {
@@ -306,7 +279,7 @@ export function getProjects(): Project[] {
       image: kelolaKeuanganImg.src,
       description:
         "Aplikasi pembukuan kas pemasukan dan pengeluaran keuangan usaha dengan laporan neraca otomatis, grafik arus kas, dan manajemen transaksi.",
-      tech: ["PHP", "MySQL", "Cashflow", "Finance"],
+      tech: ["PHP", "MySQL"],
       status: "Web Application",
     },
     {
@@ -317,7 +290,7 @@ export function getProjects(): Project[] {
       image: topupImg.src,
       description:
         "Platform penjualan voucher game dengan backend Laravel Blade dan integrasi .NET Core untuk pemrosesan transaksi otomatis.",
-      tech: ["Laravel", "Blade", "C#", ".NET Core", "Payment API"],
+      tech: ["Laravel", "Blade", "C#", ".NET"],
       status: "Fullstack (FE + BE)",
     },
     {
@@ -328,7 +301,7 @@ export function getProjects(): Project[] {
       image: netImg.src,
       description:
         "Arsitektur backend Web API enterprise menggunakan C# dan ASP.NET Core dengan Entity Framework, controller endpoint terstandar, dan DTO mapping.",
-      tech: ["C#", ".NET Core", "ASP.NET", "Web API", "REST API"],
+      tech: ["C#", ".NET", "REST API"],
       status: "Backend API",
     },
     {
@@ -339,7 +312,7 @@ export function getProjects(): Project[] {
       image: laravelImg.src,
       description:
         "Platform Computer-Based Testing (CBT) untuk pelaksanaan ujian sekolah secara real-time, manajemen bank soal, dan kalkulasi nilai otomatis.",
-      tech: ["PHP", "MySQL", "Bootstrap", "CBT Engine"],
+      tech: ["PHP", "MySQL", "Bootstrap"],
       status: "Web Application",
     },
     {
@@ -350,7 +323,7 @@ export function getProjects(): Project[] {
       image: golangImg.src,
       description:
         "Eksplorasi implementasi clean architecture, middleware security, otentikasi JWT, dan database ORM pada bahasa pemrograman Go (Golang).",
-      tech: ["Go (Golang)", "REST API", "JWT", "GORM", "Clean Code"],
+      tech: ["Go", "REST API", "JWT", "GORM"],
       status: "Backend API",
     },
     {
@@ -361,7 +334,7 @@ export function getProjects(): Project[] {
       image: peminjamanBukuImg.src,
       description:
         "Sistem otomasi perpustakaan untuk katalogisasi buku, pencatatan sirkulasi peminjaman/pengembalian, dan denda keterlambatan.",
-      tech: ["PHP", "MySQL", "CRUD", "Reporting"],
+      tech: ["PHP", "MySQL"],
       status: "Web Application",
     },
     {
@@ -372,7 +345,7 @@ export function getProjects(): Project[] {
       image: antrianPoliklinikImg.src,
       description:
         "Aplikasi antrean faskes poliklinik terstruktur dengan sistem kuota per dokter, pemanggilan nomor tiket, dan status pelayanan real-time.",
-      tech: ["Laravel", "Blade", "MySQL", "Queue System"],
+      tech: ["Laravel", "Blade", "MySQL"],
       status: "Web Application",
     },
     {
@@ -383,7 +356,7 @@ export function getProjects(): Project[] {
       image: pastijadiImg.src,
       description:
         "Website company profile resmi korporat yang menampilkan portofolio layanan, keunggulan solusi, dan form kontak konsultasi klien.",
-      tech: ["Laravel", "Blade", "Tailwind CSS", "SEO"],
+      tech: ["Laravel", "Blade", "Tailwind CSS"],
       status: "Website",
     },
     {
@@ -394,7 +367,7 @@ export function getProjects(): Project[] {
       image: tbnImg.src,
       description:
         "Proyek inovasi kompetitif yang dirancang dan diimplementasikan dalam batas waktu hackathon guna memecahkan tantangan industri digital.",
-      tech: ["Laravel", "Blade", "UI/UX", "Hackathon"],
+      tech: ["Laravel", "Blade", "UI/UX"],
       status: "Innovation",
     },
     {
@@ -405,7 +378,7 @@ export function getProjects(): Project[] {
       image: renpyImg.src,
       description:
         "Visual novel dan komik interaktif bercabang dengan alur narasi dinamis berbasis mesin Ren'Py dan scripting Python.",
-      tech: ["Ren'Py", "Python", "Game Engine", "Interactive Story"],
+      tech: ["Ren'Py", "Python"],
       status: "Game Dev",
     },
     {
@@ -427,7 +400,7 @@ export function getProjects(): Project[] {
       image: rfcImg.src,
       description:
         "Sistem monitoring website dan telemetri IoT untuk Smart Urban Farming RFC Telkom University guna memantau nutrisi dan suhu secara real-time.",
-      tech: ["PHP", "IoT Integration", "MySQL", "Hardware Telemetry"],
+      tech: ["PHP", "IoT", "MySQL"],
       status: "IoT & Web",
     },
     {
@@ -438,7 +411,7 @@ export function getProjects(): Project[] {
       image: "/images/projects/vue.png",
       description:
         "Dashboard analitik interaktif berbasis Vue.js dengan data visualisasi metrik performa, pemantauan status, dan tata letak responsif modern.",
-      tech: ["Vue.js", "Vite", "Tailwind CSS", "Chart Analytics"],
+      tech: ["Vue.js", "Vite", "Tailwind CSS"],
       status: "Frontend",
     },
     {
@@ -449,7 +422,7 @@ export function getProjects(): Project[] {
       image: pythonLogoImg.src,
       description:
         "Rangkaian aplikasi utilitas harian berbasis Python yang menyajikan prakiraan cuaca real-time dan kalkulator kegiatan terintegrasi.",
-      tech: ["Python", "Weather API", "Tkinter", "Desktop App"],
+      tech: ["Python", "Tkinter"],
       status: "Desktop App",
     },
     {
@@ -460,7 +433,7 @@ export function getProjects(): Project[] {
       image: pythonLogoImg.src,
       description:
         "Koleksi minigame interaktif dan simulasi logika arcade berbasis bahasa Python dengan struktur event-driven dan loop permainan.",
-      tech: ["Python", "Game Loop", "Algorithm", "Arcade"],
+      tech: ["Python"],
       status: "Game Dev & Logic",
     },
     {
@@ -470,7 +443,7 @@ export function getProjects(): Project[] {
       icon: "icon-[lucide--cloud-cog]",
       description:
         "Implementasi arsitektur komputasi awan, virtualisasi server, dan pengujian throughput jaringan berbasis server backend terdistribusi.",
-      tech: ["PHP", "Cloud Architecture", "Networking", "Virtualization"],
+      tech: ["PHP"],
       status: "Cloud & System",
     },
     {
@@ -481,7 +454,7 @@ export function getProjects(): Project[] {
       image: bootstrapImg.src,
       description:
         "Eksplorasi rancang bangun sistem grid responsif, flexbox utility classes, dan komponen UI modern menyerupai standar Bootstrap.",
-      tech: ["HTML5", "CSS3", "Grid System", "Responsive UI"],
+      tech: ["HTML5", "CSS3"],
       status: "Frontend",
     },
     {
@@ -492,7 +465,7 @@ export function getProjects(): Project[] {
       image: "/images/projects/vue.png",
       description:
         "Proyek eksplorasi styling CSS murni, responsive layout, typography, dan micro-interaction untuk pengalaman antarmuka web modern.",
-      tech: ["CSS3", "HTML5", "Web Design", "Typography"],
+      tech: ["CSS3", "HTML5"],
       status: "Frontend",
     },
     {
@@ -503,7 +476,7 @@ export function getProjects(): Project[] {
       image: "/images/projects/vue.png",
       description:
         "Website portofolio interaktif dan CV digital bertenaga Vue 3, Vite, Tailwind CSS, PrimeVue, dan live GitHub API telemetry.",
-      tech: ["Vue 3", "TypeScript", "Tailwind CSS", "Vite", "PrimeVue"],
+      tech: ["Vue.js", "TypeScript", "Tailwind CSS", "Vite", "PrimeVue"],
       status: "Frontend",
     },
     {
@@ -524,7 +497,7 @@ export function getProjects(): Project[] {
       image: blogJurnalImg.src,
       description:
         "Platform manajemen publikasi artikel dan jurnal teknis dengan antarmuka baca interaktif Vue.js serta backend content service TypeScript.",
-      tech: ["Vue.js", "TypeScript", "Markdown", "REST API"],
+      tech: ["Vue.js", "TypeScript", "REST API"],
       status: "Private Repo",
     },
     {
@@ -534,7 +507,7 @@ export function getProjects(): Project[] {
       image: ecommerceImg.src,
       description:
         "Sistem e-commerce toko online dengan frontend responsif Vue.js dan backend microservices berbasis Go untuk pemrosesan order dan katalog cepat.",
-      tech: ["Vue.js", "Go (Golang)", "Redis", "REST API"],
+      tech: ["Vue.js", "Go", "Redis", "REST API"],
       status: "Private Repo",
     },
     {
@@ -544,7 +517,7 @@ export function getProjects(): Project[] {
       image: chtBotPythonImg.src,
       description:
         "Asisten percakapan cerdas berbasis web bertenaga Google Gemini AI dan Python untuk tanya jawab interaktif dan analisis teks.",
-      tech: ["Python", "Google Gemini API", "AI Agent"],
+      tech: ["Python", "Gemini API", "AI Agent"],
       status: "Private Repo",
     },
     {
@@ -554,7 +527,7 @@ export function getProjects(): Project[] {
       image: mobileChtBotImg.src,
       description:
         "Aplikasi mobile asisten percakapan AI berbasis Flutter dan Dart yang terintegrasi dengan Google Gemini API untuk pengalaman chat cepat di perangkat mobile.",
-      tech: ["Flutter", "Dart", "Mobile", "Google Gemini API", "AI Agent"],
+      tech: ["Flutter", "Dart", "Gemini API", "AI Agent"],
       status: "Private Repo",
     },
     {
@@ -564,7 +537,7 @@ export function getProjects(): Project[] {
       image: layananRtImg.src,
       description:
         "Platform administrasi mandiri warga RT/RW terpadu. Menggabungkan frontend Astro modern yang cepat dan backend REST API TypeScript yang scalable.",
-      tech: ["Astro", "TypeScript", "Tailwind CSS", "REST API", "Private Repo"],
+      tech: ["Astro", "TypeScript", "Tailwind CSS", "REST API"],
       status: "Private Repo",
     },
   ];
