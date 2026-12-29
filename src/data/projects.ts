@@ -155,7 +155,7 @@ export function getProjects(): Project[] {
       type: "Backend",
       url: "https://github.com/ipan140/BE-omnichannel-sync",
       icon: "icon-[lucide--refresh-cw]",
-      image: elysiaImg.src,
+      image: "/images/projects/omny.jpeg",
       description:
         "Backend API sinkronisasi stok, harga, dan pesanan multi-marketplace (Shopee, TikTok Shop, Lazada) menggunakan Bun, Elysia, Prisma 7, PostgreSQL, serta enkripsi AES-256-GCM.",
       tech: ["Bun", "Elysia", "TypeScript", "Prisma", "PostgreSQL"],
@@ -166,7 +166,7 @@ export function getProjects(): Project[] {
       type: "Backend",
       url: "https://github.com/ipan140/BE-finance-tracker",
       icon: "icon-[lucide--wallet]",
-      image: bunImg.src,
+      image: "/images/projects/Finacetraker.jpeg",
       description:
         "Backend Modular Monolith Clean Layered (N-Tier) untuk manajemen keuangan, anggaran, portofolio aset, & webhook mutasi menggunakan Bun, Elysia, Prisma, dan PostgreSQL.",
       tech: ["Bun", "Elysia", "TypeScript", "Prisma", "PostgreSQL"],
