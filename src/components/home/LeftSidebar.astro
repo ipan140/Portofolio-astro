@@ -71,10 +71,15 @@ const projectTags = [...tagCounts.entries()]
     ))}
   </section>
   <section class="card panel" id="tags">
-    <h2 class="panel-title">
-      <span class="icon-[lucide--hash]" aria-hidden="true"></span>
-      {t("sidebar.tags")}
-    </h2>
+    <div class="tags-header">
+      <h2 class="panel-title">
+        <span class="icon-[lucide--hash]" aria-hidden="true"></span>
+        {t("sidebar.tags")}
+      </h2>
+      <a class="reset-filter-link" href={projectsPath}>
+        {lang === "es" ? "Reset" : "Reset"}
+      </a>
+    </div>
     <div class="tag-cloud">
       {projectTags.map((tag) => (
         <a class="chip" href={`${projectsPath}?tag=${encodeURIComponent(tag)}`}>
@@ -110,6 +115,23 @@ const projectTags = [...tagCounts.entries()]
   .category-count {
     font-size: 14px;
     color: var(--muted);
+  }
+  .tags-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .tags-header .panel-title {
+    margin-bottom: 0;
+  }
+  .reset-filter-link {
+    font-size: 12px;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+  .reset-filter-link:hover {
+    text-decoration: underline;
   }
   .tag-cloud {
     display: flex;

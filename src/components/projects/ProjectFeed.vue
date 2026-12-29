@@ -50,6 +50,18 @@ const tabs = computed(() => {
   return ["All", ...sorted];
 });
 
+const hasActiveFilter = computed(
+  () => query.value.trim().length > 0 || activeTab.value !== "All",
+);
+
+const resetFilters = () => {
+  query.value = "";
+  activeTab.value = "All";
+  if (window.location.search) {
+    window.history.replaceState({}, "", window.location.pathname);
+  }
+};
+
 const filteredProjects = computed(() => {
   const q = query.value.trim().toLowerCase();
   return props.projects.filter((project) => {
@@ -75,14 +87,27 @@ const filteredProjects = computed(() => {
       <p class="feed-subtitle">
         {{ projects.length }} proyek pilihan. {{ description }}
       </p>
-      <div class="search-box">
-        <span class="search-icon icon-[lucide--search]" aria-hidden="true" />
-        <input
-          v-model="query"
-          type="search"
-          placeholder="Cari berdasarkan nama, tipe, atau teknologi..."
-          aria-label="Cari proyek"
-        />
+      <div class="search-row">
+        <div class="search-box">
+          <span
+            class="search-icon icon-[lucide--search]"
+            aria-hidden="true"
+          />
+          <input
+            v-model="query"
+            type="search"
+            placeholder="Cari berdasarkan nama, tipe, atau teknologi..."
+            aria-label="Cari proyek"
+          />
+        </div>
+        <button
+          v-if="hasActiveFilter"
+          type="button"
+          class="reset-btn"
+          @click="resetFilters"
+        >
+          Reset filter
+        </button>
       </div>
     </section>
 
@@ -183,10 +208,38 @@ const filteredProjects = computed(() => {
   font-size: 14px;
 }
 
+.search-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
 .search-box {
   position: relative;
   display: flex;
   align-items: center;
+  flex: 1;
+}
+
+.reset-btn {
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.reset-btn:hover {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
 }
 
 .search-icon {
